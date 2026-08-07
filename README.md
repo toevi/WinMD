@@ -21,6 +21,10 @@ A lightweight Markdown editor and viewer for Windows — no MSIX, no Store, just
 
 Download **WinMD-Setup.exe** from the [latest release](https://github.com/toevi/WinMD/releases/latest) and run it.
 
+## Android beta
+
+An Android version, **AndroidMD**, is currently in beta testing on Google Play. If you'd like to try it, open an issue titled **AndroidMD** in this repository and include the Google account address you use on the Play Store — you'll be added to the tester list.
+
 ## Building from source
 
 Prerequisites: .NET 10 SDK with the Windows workload.
