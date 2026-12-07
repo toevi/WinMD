@@ -501,7 +501,7 @@ public sealed partial class MainWindow : Window, IUiService
 
         panel.Children.Add(new TextBlock
         {
-            Text = "© 2026  ·  All rights reserved",
+            Text = "© 2026  ·  Free and open source (MIT)",
             FontSize = 12,
             Opacity = 0.55,
             Margin = new Thickness(0, 2, 0, 0),

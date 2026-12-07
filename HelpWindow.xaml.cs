@@ -21,7 +21,24 @@ public sealed partial class HelpWindow : Window
     private async void Loaded()
     {
         await HelpWeb.EnsureCoreWebView2Async();
-        HelpWeb.CoreWebView2?.NavigateToString(BuildCheatsheetHtml(_dark));
+        var core = HelpWeb.CoreWebView2;
+        if (core is null)
+            return;
+        // Web links in the help (GitHub, privacy policy) open in the default browser, not inside this window.
+        core.NavigationStarting += (s, e) =>
+        {
+            if (e.Uri.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+            {
+                e.Cancel = true;
+                _ = global::Windows.System.Launcher.LaunchUriAsync(new Uri(e.Uri));
+            }
+        };
+        core.NewWindowRequested += (s, e) =>
+        {
+            e.Handled = true;
+            _ = global::Windows.System.Launcher.LaunchUriAsync(new Uri(e.Uri));
+        };
+        core.NavigateToString(BuildCheatsheetHtml(_dark));
     }
 
     private static IReadOnlyList<MarkdownTip> GetTips()
@@ -54,10 +71,15 @@ public sealed partial class HelpWindow : Window
         var md = App.Markdown;
         var sb = new StringBuilder();
         sb.Append(BuildHead(dark));
-        sb.Append("<div class=\"intro\">Click the toolbar buttons to insert any of these, or type them by hand. Each card shows the syntax and a live example of the result.</div>");
+        sb.Append("<div class=\"intro\">WinMD is a Markdown editor and viewer. Write plain text with simple marks "
+                  + "(<code>#</code> for a heading, <code>**</code> for bold), and the preview shows it as a formatted page.</div>");
 
+        sb.Append(BuildGuideHtml());
         sb.Append(BuildShortcutsHtml());
-        sb.Append(BuildOpeningFilesHtml());
+
+        sb.Append("<h2 class=\"section\">Markdown syntax</h2>");
+        sb.Append("<div class=\"intro\">Click the toolbar buttons to insert any of these, or type them by hand. "
+                  + "Each card shows the syntax and a live example of the result.</div>");
 
         foreach (var tip in GetTips())
         {
@@ -70,6 +92,7 @@ public sealed partial class HelpWindow : Window
             sb.Append("</div>");
         }
 
+        sb.Append(BuildAboutHtml());
         sb.Append("</body></html>");
         return sb.ToString();
     }
@@ -84,6 +107,7 @@ public sealed partial class HelpWindow : Window
             ("Ctrl + P", "Export / Print PDF"),
             ("Ctrl + B", "Bold"),
             ("Ctrl + I", "Italic"),
+            ("Ctrl + Z  /  Ctrl + Y", "Undo / redo"),
             ("Ctrl + E", "Toggle Edit / Preview"),
             ("Ctrl + F", "Find (in editor or preview)"),
             ("Ctrl + H", "Replace"),
@@ -113,18 +137,76 @@ public sealed partial class HelpWindow : Window
         return sb.ToString();
     }
 
-    private static string BuildOpeningFilesHtml()
+    private const string RepoUrl = "https://github.com/toevi/WinMD";
+
+    private static void Card(StringBuilder sb, string title, params string[] paragraphs)
+    {
+        sb.Append("<div class=\"card\"><div class=\"title\">").Append(title).Append("</div>");
+        foreach (var p in paragraphs)
+            sb.Append("<div class=\"desc\">").Append(p).Append("</div>");
+        sb.Append("</div>");
+    }
+
+    /// <summary>What every part of the app does. Text is static HTML written here, not user input.</summary>
+    private static string BuildGuideHtml()
     {
         var sb = new StringBuilder();
-        sb.Append("<div class=\"card\"><div class=\"title\">Opening files</div><div class=\"desc\">");
-        sb.Append("Drag a .md, .markdown or .txt file onto the WinMD window — the editor or the preview — to open it. ");
-        sb.Append("Double-clicking a .md file in File Explorer opens it in WinMD (if Windows asks, choose WinMD and “Always”).");
-        if (App.IsPackaged)
-            sb.Append(" The Start menu tile does not accept dropped files; to drop files onto an icon, use "
-                      + "<b>About → Create desktop shortcut</b>.");
-        else
-            sb.Append(" You can also drop a file onto the WinMD desktop icon.");
-        sb.Append("</div></div>");
+
+        var dropIcon = App.IsPackaged
+            ? "The Start menu tile of a Store app does not accept dropped files. To get an icon you can drop files onto, "
+              + "open <b>⋮ → About</b> and click <b>Create desktop shortcut</b>."
+            : "You can also drop a file onto the WinMD icon on the desktop.";
+        Card(sb, "Opening and saving files",
+            "<b>New</b>, <b>Open</b> and <b>Save</b> are on the left of the top bar. The first Save of a new document asks "
+            + "where to save it; after that, Save writes to the same file. The file name is shown in the title bar.",
+            "Other ways to open a file: double-click a <code>.md</code> file in File Explorer (if Windows asks which app "
+            + "to use, choose WinMD and “Always”), or drag a <code>.md</code>, <code>.markdown</code> or <code>.txt</code> "
+            + "file onto the WinMD window, either the editor or the preview. " + dropIcon,
+            "If the document has unsaved changes, WinMD asks before it opens another file, starts a new one or closes.");
+
+        Card(sb, "Editing",
+            "The second bar inserts Markdown for you: <b>B</b> bold, <b>I</b> italic, <code>`</code> inline code, "
+            + "<b>H1</b>/<b>H2</b> headings, <b>❝</b> quote, <b>•</b> bulleted and <b>1.</b> numbered list, "
+            + "<b>Link</b>, <code>```</code> code block and table helpers (<code>|</code> cell, <code>---</code> rule, "
+            + "<code>| — |</code> separator row, <b>⊞</b> a 2×2 table). Bold, italic and code wrap the selected text; headings, quote and lists apply to the line with the cursor.",
+            "<b>↩</b> and <b>↪</b> undo and redo. A burst of typing counts as one step, so undo does not go back "
+            + "letter by letter.");
+
+        Card(sb, "Preview",
+            "<b>Preview</b> (or <b>Ctrl+E</b>) shows the document as a formatted page; <b>Edit</b> goes back to the text. "
+            + "When a document has two or more headings, the preview starts with a <b>Contents</b> list; click an entry "
+            + "to jump to that section.",
+            "<b>⋮ → Dark theme / Light theme</b> switches the colours of the whole app, and WinMD remembers your choice.",
+            "Images and links with a web address are loaded from the internet by the preview, as in a web browser. "
+            + "Everything else stays on your computer.");
+
+        Card(sb, "Find and replace",
+            "In the editor, <b>🔍</b> or <b>Ctrl+F</b> opens the find bar. <b>▲ ▼</b> (or <b>Shift+F3 / F3</b>) move between "
+            + "matches; <b>Aa</b> matches upper and lower case exactly, <b>Whole words</b> skips matches inside longer words. "
+            + "<b>⇄</b> (or <b>Ctrl+H</b>) shows the replace field with <b>Replace</b> and <b>Replace all</b>.",
+            "In the preview, <b>Ctrl+F</b> searches the formatted page. <b>Esc</b> closes the find bar.");
+
+        Card(sb, "Export and share",
+            "<b>⋮ → Export PDF</b> (or <b>Ctrl+P</b>) saves the document as a PDF that looks like the preview. "
+            + "<b>⋮ → Export HTML</b> saves it as a web page. Both ask where to save the file.",
+            "<b>⋮ → Share</b> sends the document to another app through the Windows share window, "
+            + "as a Markdown file or as a PDF.");
+
+        return sb.ToString();
+    }
+
+    private static string BuildAboutHtml()
+    {
+        var sb = new StringBuilder();
+        sb.Append("<h2 class=\"section\">About WinMD</h2>");
+        Card(sb, "Free and open source",
+            "WinMD is free. There is no paid version, no in-app purchases, no ads and no account, and it does not "
+            + "ask for donations.",
+            "The source code is open under the MIT license: <a href=\"" + RepoUrl + "\">github.com/toevi/WinMD</a>.",
+            "WinMD does not collect or send any data about you or your documents. "
+            + "<a href=\"" + RepoUrl + "/blob/master/PRIVACY.md\">Privacy policy</a>.",
+            "Found a bug or have an idea? Report it on <a href=\"" + RepoUrl + "/issues\">GitHub Issues</a>. "
+            + "WinMD is a free hobby project, so there is no guaranteed support or response time.");
         return sb.ToString();
     }
 
@@ -170,6 +252,11 @@ body {
   overflow-x: auto;
 }
 .desc { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+.desc:last-child { margin-bottom: 0; }
+.desc b { color: var(--fg); }
+.desc code, .intro code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 5px; font-family: ""SFMono-Regular"", Consolas, Menlo, monospace; font-size: 0.9em; }
+.desc a { color: var(--link); }
+h2.section { font-size: 18px; color: var(--title); margin: 22px 2px 6px; }
 .example-label {
   text-transform: uppercase;
   letter-spacing: 0.05em;
