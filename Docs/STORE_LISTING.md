@@ -80,8 +80,9 @@ Product: WinMD, Store ID 9P8C7S5SD3VP, identity `toevi.WinMD`. Packages: `build-
 
 **Screenshot captions** (up to 200 characters):
 
-1. `Write Markdown with a formatting toolbar`
-2. `Live GitHub-style preview`
-3. `Dark theme`
-4. `Find and replace`
-5. `Markdown cheat sheet with live examples`
+Files: `Store\screenshots\` (`tools\make_screenshots.ps1`).
+
+1. `1-editor.png`: `Write Markdown with a formatting toolbar`
+2. `2-preview.png`: `GitHub-style preview with a table of contents`
+3. `3-dark.png`: `Dark theme`
+4. `4-find.png`: `Find and replace`

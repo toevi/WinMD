@@ -173,6 +173,7 @@ public partial class EditorViewModel : ObservableObject
     public void ResetToNewDocument()
     {
         Document = new MarkdownDocument();
+        _fileNewline = "\n";
         EditorText = string.Empty;
         _savedContent = string.Empty;
         ResetHistory(string.Empty);
@@ -279,7 +280,7 @@ public partial class EditorViewModel : ObservableObject
             else
             {
                 path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), name + ".md");
-                await System.IO.File.WriteAllTextAsync(path, EditorText ?? string.Empty);
+                await System.IO.File.WriteAllTextAsync(path, ToFileText(EditorText));
             }
 
             await _ui.ShareFileAsync(path, System.IO.Path.GetFileName(path));
@@ -695,13 +696,33 @@ public partial class EditorViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    /// Line break of the open file ("\n" or "\r\n"), restored on save. The editor works on LF only:
+    /// the WinUI TextBox turns every line break into a lone '\r', which the view maps back to '\n'
+    /// one-for-one, so caret and find offsets stay identical in the view and here.
+    /// </summary>
+    private string _fileNewline = "\n";
+
+    /// <summary>Any line-break style (CRLF, lone CR from the TextBox, LF) to LF. Same length for CR/LF input.</summary>
+    public static string ToLf(string? text) =>
+        (text ?? string.Empty).Replace("\r\n", "\n").Replace('\r', '\n');
+
+    private string ToFileText(string? text)
+    {
+        var lf = ToLf(text);
+        return _fileNewline == "\n" ? lf : lf.Replace("\n", _fileNewline);
+    }
+
     /// <summary>Przyjmuje świeżo wczytany dokument jako bieżący i resetuje stan edycji.</summary>
     private void ApplyOpenedDocument(MarkdownDocument doc)
     {
+        // Keep the file's own line-break style for saving; inside the editor the text is always LF.
+        _fileNewline = (doc.Content ?? string.Empty).Contains("\r\n") ? "\r\n" : "\n";
+        var text = ToLf(doc.Content);
         Document = doc;
-        EditorText = doc.Content;
-        _savedContent = doc.Content;
-        ResetHistory(doc.Content);
+        EditorText = text;
+        _savedContent = text;
+        ResetHistory(text);
         RequestSelection(0, 0); // caret at the start of the freshly loaded file
         UpdateTitle();
         RefreshPreview();
@@ -712,12 +733,13 @@ public partial class EditorViewModel : ObservableObject
     {
         try
         {
-            Document.Content = EditorText;
+            var fileText = ToFileText(EditorText);
+            Document.Content = fileText;
 
             bool ok;
             if (!Document.IsPersisted)
             {
-                var created = await _fileService.CreateAsync(Document.FileName, EditorText);
+                var created = await _fileService.CreateAsync(Document.FileName, fileText);
                 if (created is null)
                     return; // cancelled
 
@@ -737,7 +759,7 @@ public partial class EditorViewModel : ObservableObject
                     if (!saveAs)
                         return;
 
-                    var created = await _fileService.CreateAsync(Document.FileName, EditorText);
+                    var created = await _fileService.CreateAsync(Document.FileName, fileText);
                     if (created is null)
                         return; // anulowano picker
 

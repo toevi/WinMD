@@ -121,8 +121,11 @@ public sealed partial class MainWindow : Window, IUiService
     {
         // W WinUI3 klasyczny {Binding TwoWay} na TextBox.Text aktualizuje source dopiero
         // po LostFocus — przepychamy ręcznie na każde TextChanged.
-        if (_vm is null || MarkdownEditor.Text == _vm.EditorText) return;
-        _vm.EditorText = MarkdownEditor.Text;
+        // The TextBox stores line breaks as a lone '\r'; the ViewModel keeps LF (same length, same offsets).
+        if (_vm is null) return;
+        var text = EditorViewModel.ToLf(MarkdownEditor.Text);
+        if (text == _vm.EditorText) return;
+        _vm.EditorText = text;
     }
 
     // ───────────────────────── Pasek formatowania ─────────────────────────
@@ -161,7 +164,8 @@ public sealed partial class MainWindow : Window, IUiService
             // Suppress od razu — ustawienie Text też resetuje kursor i odpala SelectionChanged.
             _suppressSelectionSync = true;
 
-            if (MarkdownEditor.Text != _vm.EditorText)
+            // Compare without the line-break difference, or every selection would reset the text (and scroll).
+            if (EditorViewModel.ToLf(MarkdownEditor.Text) != _vm.EditorText)
                 MarkdownEditor.Text = _vm.EditorText;
 
             int textLength = MarkdownEditor.Text?.Length ?? 0;

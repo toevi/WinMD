@@ -78,3 +78,15 @@ WinUI 3 app (Windows App SDK 1.8), unpackaged `.exe`, MVVM pattern.
 ## License
 
 [MIT](LICENSE)
+
+## Fix history
+
+### Line breaks: lone CR on save, false "unsaved changes" (2026-12-07)
+
+**Symptom.** Typing in the find box marked an untouched document as changed (`●` in the title, *Unsaved changes*). Worse, after any edit the saved file had lone `\r` line breaks, which GitHub, git and most editors outside Windows show as one long line.
+
+**Cause.** The WinUI `TextBox` stores every line break as a single `\r`. The ViewModel received the text from the TextBox as is (`\r`) after an edit, but held the file content (`\n` or `\r\n`) after opening, so the two never compared equal and the file was written with whatever the TextBox had. Every selection request (find, formatting) also reset `TextBox.Text` because of the same mismatch.
+
+**Fix.** The ViewModel keeps text in LF only (`EditorViewModel.ToLf`). `\r` and `\n` map one-for-one, so caret and find offsets stay the same in the view and the ViewModel. The line-break style of the opened file (LF or CRLF) is remembered and restored on save and on *Share as Markdown*; new documents are saved with LF. Checked on an LF and a CRLF file: find leaves both clean, edit + save keeps their style with no lone CR.
+
+**Rejected.** Writing CRLF for every file: it would rewrite all line breaks of LF files (typical for Markdown in git repositories) on the first save.
