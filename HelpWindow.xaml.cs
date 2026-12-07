@@ -92,7 +92,6 @@ public sealed partial class HelpWindow : Window
             sb.Append("</div>");
         }
 
-        sb.Append(BuildAboutHtml());
         sb.Append("</body></html>");
         return sb.ToString();
     }
@@ -137,7 +136,6 @@ public sealed partial class HelpWindow : Window
         return sb.ToString();
     }
 
-    private const string RepoUrl = "https://github.com/toevi/WinMD";
 
     private static void Card(StringBuilder sb, string title, params string[] paragraphs)
     {
@@ -192,21 +190,6 @@ public sealed partial class HelpWindow : Window
             "<b>⋮ → Share</b> sends the document to another app through the Windows share window, "
             + "as a Markdown file or as a PDF.");
 
-        return sb.ToString();
-    }
-
-    private static string BuildAboutHtml()
-    {
-        var sb = new StringBuilder();
-        sb.Append("<h2 class=\"section\">About WinMD</h2>");
-        Card(sb, "Free and open source",
-            "WinMD is free. There is no paid version, no in-app purchases, no ads and no account, and it does not "
-            + "ask for donations.",
-            "The source code is open under the MIT license: <a href=\"" + RepoUrl + "\">github.com/toevi/WinMD</a>.",
-            "WinMD does not collect or send any data about you or your documents. "
-            + "<a href=\"" + RepoUrl + "/blob/master/PRIVACY.md\">Privacy policy</a>.",
-            "Found a bug or have an idea? Report it on <a href=\"" + RepoUrl + "/issues\">GitHub Issues</a>. "
-            + "WinMD is a free hobby project, so there is no guaranteed support or response time.");
         return sb.ToString();
     }
 
