@@ -29,6 +29,7 @@ CLAUDE.md
 # Installer — w repo tylko zrodlo (installer/WinMD.iss + build-installer.ps1).
 # Artefakty i PRYWATNE podpisywanie zostaja lokalne (cert/klucz nigdy do repo).
 installer/*.exe
+installer/msix/
 installer/build.ps1
 installer/sign.cmd
 

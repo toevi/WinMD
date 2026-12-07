@@ -54,6 +54,57 @@ public sealed partial class MainWindow : Window, IUiService
         ApplyTheme(vm.IsDarkTheme);
         Title = "WinMD";
         SetupKeyboardShortcuts();
+        SetupFileDrop();
+    }
+
+    // ───────────────────────── Drag & drop of files onto the window ─────────────────────────
+
+    private static readonly string[] DroppableExtensions = { ".md", ".markdown", ".txt" };
+
+    private static bool IsDroppable(string path) =>
+        DroppableExtensions.Contains(System.IO.Path.GetExtension(path), StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// A file dropped anywhere on the window opens like File > Open. handledEventsToo: the editor
+    /// TextBox marks drag events handled itself (it only takes text), so it would swallow files.
+    /// The preview (WebView2) never raises XAML drag events - it reports drops through the page script.
+    /// </summary>
+    private void SetupFileDrop()
+    {
+        Root.AllowDrop = true;
+        MarkdownEditor.AllowDrop = true;
+        Root.AddHandler(UIElement.DragOverEvent, new DragEventHandler(OnFileDragOver), true);
+        Root.AddHandler(UIElement.DropEvent, new DragEventHandler(OnFileDrop), true);
+    }
+
+    private void OnFileDragOver(object sender, DragEventArgs e)
+    {
+        if (!e.DataView.Contains(StandardDataFormats.StorageItems))
+            return;
+        e.AcceptedOperation = DataPackageOperation.Copy;
+        e.DragUIOverride.Caption = "Open";
+        e.Handled = true;
+    }
+
+    private async void OnFileDrop(object sender, DragEventArgs e)
+    {
+        if (!e.DataView.Contains(StandardDataFormats.StorageItems))
+            return;
+        e.Handled = true;
+        var deferral = e.GetDeferral();
+        IReadOnlyList<Windows.Storage.IStorageItem> items;
+        try { items = await e.DataView.GetStorageItemsAsync(); }
+        finally { deferral.Complete(); }
+        await OpenDroppedAsync(items.Select(i => i.Path));
+    }
+
+    private async Task OpenDroppedAsync(IEnumerable<string> paths)
+    {
+        var path = paths.FirstOrDefault(p => !string.IsNullOrEmpty(p) && IsDroppable(p));
+        if (path is not null)
+            await _vm.OpenFromExternalAsync(path);
+        else
+            Toast("Only .md, .markdown and .txt files can be opened");
     }
 
     private void OnVmPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -207,6 +258,8 @@ public sealed partial class MainWindow : Window, IUiService
             // wstrzykujemy bridge który postMessage-uje je do hosta.
             core.Settings.AreBrowserAcceleratorKeysEnabled = false;
             core.WebMessageReceived += OnPreviewWebMessageReceived;
+            // Also before the first render, so a file dropped on a blank preview is not opened by the browser.
+            try { await core.AddScriptToExecuteOnDocumentCreatedAsync(PreviewKeyBridgeScript); } catch { }
             core.NavigationCompleted += async (_, e) =>
             {
                 if (e.IsSuccess)
@@ -219,9 +272,20 @@ public sealed partial class MainWindow : Window, IUiService
     // Bridge: WebView2 keydown → postMessage → host (skróty klawiszowe podglądu)
     private void OnPreviewWebMessageReceived(CoreWebView2 sender, CoreWebView2WebMessageReceivedEventArgs e)
     {
+        string? message;
+        try { message = e.TryGetWebMessageAsString(); } catch { return; }
+
+        // A file dropped on the preview: the page sends the File objects, WebView2 hands us their paths.
+        if (message == "drop-files")
+        {
+            var paths = e.AdditionalObjects?.OfType<CoreWebView2File>().Select(f => f.Path).ToList() ?? new List<string>();
+            DispatcherQueue.TryEnqueue(() => _ = OpenDroppedAsync(paths));
+            return;
+        }
+
         DispatcherQueue.TryEnqueue(() =>
         {
-            switch (e.TryGetWebMessageAsString())
+            switch (message)
             {
                 case "ctrl+f":  OpenPreviewFind();                   break;
                 case "f3":      _ = PreviewFindStepAsync(true);      break;
@@ -248,6 +312,17 @@ public sealed partial class MainWindow : Window, IUiService
     } else if (e.key === 'Escape') {
       window.chrome.webview.postMessage('escape');  e.preventDefault();
     }
+  }, true);
+  // Dropped files: stop the browser from navigating to the file and pass it to the host instead.
+  function hasFiles(e) { return e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') >= 0; }
+  window.addEventListener('dragover', function(e) {
+    if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; }
+  }, true);
+  window.addEventListener('drop', function(e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    if (e.dataTransfer.files.length)
+      window.chrome.webview.postMessageWithAdditionalObjects('drop-files', e.dataTransfer.files);
   }, true);
 })();
 ";
@@ -432,6 +507,38 @@ public sealed partial class MainWindow : Window, IUiService
             Margin = new Thickness(0, 2, 0, 0),
             HorizontalAlignment = HorizontalAlignment.Center,
         });
+
+        // Store build only: the Start menu tile does not accept dropped files, this shortcut does.
+        if (App.IsPackaged)
+        {
+            var shortcutStatus = new TextBlock
+            {
+                FontSize = 12, Opacity = 0.7, TextWrapping = TextWrapping.Wrap, MaxWidth = 280,
+                TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
+                Text = "A desktop shortcut you can drop .md files onto.",
+            };
+            var shortcutButton = new Button
+            {
+                Content = "Create desktop shortcut",
+                Margin = new Thickness(0, 14, 0, 4),
+                HorizontalAlignment = HorizontalAlignment.Center,
+            };
+            shortcutButton.Click += (_, _) =>
+            {
+                try
+                {
+                    WinMD.Platforms.Windows.DesktopShortcut.Create();
+                    shortcutStatus.Text = "Shortcut created on the desktop.";
+                }
+                catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or COMException)
+                {
+                    shortcutStatus.Text = "Could not create the shortcut. Check that the app execution alias "
+                        + "\"winmd.exe\" is on in Settings > Apps > Advanced app settings.";
+                }
+            };
+            panel.Children.Add(shortcutButton);
+            panel.Children.Add(shortcutStatus);
+        }
 
         var dialog = new ContentDialog
         {

@@ -1,6 +1,6 @@
 # WinMD
 
-A lightweight Markdown editor and viewer for Windows — no MSIX, no Store, just a plain `.exe`.
+A lightweight Markdown editor and viewer for Windows — a plain `.exe` (installer / winget), and an MSIX package for the Microsoft Store.
 
 ## Features
 
@@ -10,6 +10,7 @@ A lightweight Markdown editor and viewer for Windows — no MSIX, no Store, just
 - **Find / Replace** in the editor; find in the rendered preview (injected JS)
 - **Undo / Redo** with keystroke coalescing (600 ms debounce groups a typing burst into one history step)
 - **File association** — open `.md` files by double-clicking in Explorer
+- **Drag & drop** — drop a `.md` / `.markdown` / `.txt` file onto the window (editor or preview) to open it
 - **Keyboard shortcuts**: Ctrl+N/O/S, Ctrl+P (PDF), Ctrl+B/I, Ctrl+E (toggle editor/preview), Ctrl+F/H, F3/Shift+F3, F1 (help)
 
 ## Requirements
@@ -19,7 +20,25 @@ A lightweight Markdown editor and viewer for Windows — no MSIX, no Store, just
 
 ## Installation
 
-Download **WinMD-Setup.exe** from the [latest release](https://github.com/toevi/WinMD/releases/latest) and run it.
+Download **WinMD-Setup.exe** from the [latest release](https://github.com/toevi/WinMD/releases/latest) and run it, or `winget install toevi.WinMD`.
+
+Microsoft Store: [WinMD](https://apps.microsoft.com/detail/9P8C7S5SD3VP) (in preparation).
+
+## Microsoft Store build (MSIX)
+
+The same project builds both flavours. Default is unpackaged (`WindowsPackageType=None`) for the Inno installer and winget. `build-msix.ps1` passes `-p:WindowsPackageType=MSIX` and writes unsigned `.msix` files (x64 + ARM64) to `installer\msix\` — the Store signs them, no certificate needed. The Store package bundles .NET (self-contained) and declares a dependency on the Windows App SDK 1.8 framework package, which the Store installs itself.
+
+Differences in the packaged build, and why:
+
+- **File association** comes from `Package.appxmanifest` (`.md`, `.markdown`), not from `FileAssociation.cs` — HKCU writes from a package are virtualized and Explorer would never see them. The code checks `App.IsPackaged` (`GetCurrentPackageFullName`).
+- **Opening a file from Explorer** arrives as a *file activation* (`AppInstance.GetActivatedEventArgs`), not a command-line argument, so `App.TryOpenFromCommandLineAsync` reads both.
+- **Dropping files onto the app icon**: the Start menu / taskbar icon of a Store app does not accept dropped files. The package declares the execution alias `winmd.exe`, and *About → Create desktop shortcut* makes a shortcut pointing to that alias, which does accept them (same approach as CUE Divider). The icon file is copied to the package `LocalFolder`, because the install folder changes with every update.
+- **Dropping onto the preview**: WebView2 swallows OLE drops and would navigate to the file. The preview script cancels `dragover`/`drop` and passes the files to the host with `postMessageWithAdditionalObjects`; the host reads `CoreWebView2File.Path`. The script is also registered with `AddScriptToExecuteOnDocumentCreatedAsync` so it is active before the first render.
+- **Dropping onto the editor**: the `TextBox` marks drag events handled (it only takes text), so the window handlers are added with `handledEventsToo`.
+
+Rejected: submitting the existing Inno `WinMD-Setup.exe` as an *EXE/MSI app* — the Store requires the installer to be signed with a certificate from a CA in the Microsoft Trusted Root Program, and ours is self-signed (`CN=tmfgroup`).
+
+Tile images in `Assets\` are generated from `Resources\AppIcon\icon.png` by `tools\make_msix_assets.ps1`. Bump `Identity/@Version` in `Package.appxmanifest` before every Store submission.
 
 ## Android beta
 

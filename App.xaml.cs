@@ -32,7 +32,10 @@ public partial class App : Application
         MainWindow = window;
 
         // Skojarzenie plików .md + ewentualne otwarcie pliku z argumentu wiersza poleceń.
-        WinMD.Platforms.Windows.FileAssociation.EnsureRegistered();
+        // The Store (MSIX) build declares the association in Package.appxmanifest; registry writes
+        // from a package would be virtualized anyway.
+        if (!IsPackaged)
+            WinMD.Platforms.Windows.FileAssociation.EnsureRegistered();
         WinMD.Platforms.Windows.UnsavedChangesGuard.Attach(window);
 
         window.Activate();
@@ -40,9 +43,28 @@ public partial class App : Application
         _ = TryOpenFromCommandLineAsync();
     }
 
+    /// <summary>True when running from an MSIX package (Microsoft Store build).</summary>
+    public static bool IsPackaged
+    {
+        get { int n = 0; return GetCurrentPackageFullName(ref n, IntPtr.Zero) != 15700; } // APPMODEL_ERROR_NO_PACKAGE
+    }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+    private static extern int GetCurrentPackageFullName(ref int length, IntPtr name);
+
     /// <summary>Otwiera plik .md przekazany jako argument (dwuklik / „Otwórz za pomocą").</summary>
     private static async System.Threading.Tasks.Task TryOpenFromCommandLineAsync()
     {
+        // Packaged apps opened from Explorer get a file activation, not a command-line argument.
+        var activation = Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().GetActivatedEventArgs();
+        if (activation.Data is global::Windows.ApplicationModel.Activation.IFileActivatedEventArgs fileArgs)
+        {
+            var file = fileArgs.Files.Select(f => f.Path).FirstOrDefault(p => !string.IsNullOrEmpty(p));
+            if (file is not null && ViewModel is not null)
+                await ViewModel.OpenFromExternalAsync(file);
+            return;
+        }
+
         var args = Environment.GetCommandLineArgs();
         var path = args.Skip(1).FirstOrDefault(a =>
             a.EndsWith(".md", StringComparison.OrdinalIgnoreCase) ||

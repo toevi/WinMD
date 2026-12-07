@@ -15,10 +15,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
 
-    <!-- Unpackaged (zwykły .exe, bez MSIX). Wymaga globalnie zainstalowanego
-         Windows App SDK 1.8 — instalator pobiera go jeśli brak. -->
-    <WindowsPackageType>None</WindowsPackageType>
-    <EnableMsixTooling>false</EnableMsixTooling>
+    <!-- Unpackaged by default (plain .exe for the Inno installer and winget). Needs Windows App SDK 1.8
+         installed system-wide; the installer downloads it when missing.
+         Microsoft Store build: -p:WindowsPackageType=MSIX (see build-msix.ps1). The Store signs the package
+         and installs the Windows App SDK framework package itself; .NET is bundled (self-contained). -->
+    <WindowsPackageType Condition="'$(WindowsPackageType)' == ''">None</WindowsPackageType>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <AppxBundle>Never</AppxBundle>
+    <SelfContained Condition="'$(WindowsPackageType)' == 'MSIX'">true</SelfContained>
 
     <AssemblyName>WinMD</AssemblyName>
     <Version>1.1.0</Version>
@@ -31,6 +35,11 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260101001" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Markdig" Version="1.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- MSIX tiles and logos (tools\make_msix_assets.ps1); used only by the Store package. -->
+    <Content Include="Assets\**" />
   </ItemGroup>
 
   <ItemGroup>

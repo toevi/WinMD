@@ -57,6 +57,7 @@ public sealed partial class HelpWindow : Window
         sb.Append("<div class=\"intro\">Click the toolbar buttons to insert any of these, or type them by hand. Each card shows the syntax and a live example of the result.</div>");
 
         sb.Append(BuildShortcutsHtml());
+        sb.Append(BuildOpeningFilesHtml());
 
         foreach (var tip in GetTips())
         {
@@ -109,6 +110,21 @@ public sealed partial class HelpWindow : Window
               .Append("</kbd></div>");
         }
         sb.Append("</div>");
+        return sb.ToString();
+    }
+
+    private static string BuildOpeningFilesHtml()
+    {
+        var sb = new StringBuilder();
+        sb.Append("<div class=\"card\"><div class=\"title\">Opening files</div><div class=\"desc\">");
+        sb.Append("Drag a .md, .markdown or .txt file onto the WinMD window — the editor or the preview — to open it. ");
+        sb.Append("Double-clicking a .md file in File Explorer opens it in WinMD (if Windows asks, choose WinMD and “Always”).");
+        if (App.IsPackaged)
+            sb.Append(" The Start menu tile does not accept dropped files; to drop files onto an icon, use "
+                      + "<b>About → Create desktop shortcut</b>.");
+        else
+            sb.Append(" You can also drop a file onto the WinMD desktop icon.");
+        sb.Append("</div></div>");
         return sb.ToString();
     }
 
