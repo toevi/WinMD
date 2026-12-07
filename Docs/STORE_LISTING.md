@@ -29,17 +29,17 @@ Product: WinMD, Store ID 9P8C7S5SD3VP, identity `toevi.WinMD`. Packages: `build-
 
 **Description** (up to 10 000 characters):
 
-> WinMD is a simple, fast Markdown editor and viewer for Windows. Open a README, notes or documentation and see exactly how it will look, or write a new document with a formatting toolbar and a live preview.
+> WinMD is a simple, fast Markdown editor and viewer for Windows. Open a README, notes or documentation and see exactly how it will look, or write a new document with a formatting toolbar and switch to the formatted preview in one keystroke.
 >
 > WRITE AND READ
 > • Editor with a formatting toolbar: bold, italic, headings, lists, links and code
-> • Live preview in a clean GitHub-style layout, in a light or dark theme
+> • Preview in a clean GitHub-style layout, with a table of contents, in a light or dark theme
 > • Switch between the editor and the preview with Ctrl+E
 > • Undo and redo that treat a burst of typing as one step
 >
 > FIND, REPLACE, EXPORT
 > • Find and replace in the editor
-> • Find in the rendered preview, with every match highlighted
+> • Find in the formatted preview
 > • Export to PDF with the same look as the preview, or to HTML
 > • Share as a Markdown file or a PDF through the Windows share window
 >
@@ -62,7 +62,7 @@ Product: WinMD, Store ID 9P8C7S5SD3VP, identity `toevi.WinMD`. Packages: `build-
 **Product features** (up to 20, each up to 200 characters):
 
 > Formatting toolbar for bold, italic, headings, lists, links and code
-> Live GitHub-style preview, light and dark theme
+> GitHub-style preview with a table of contents, light and dark theme
 > Find and replace in the editor, find in the preview
 > Export to PDF and HTML
 > Opens .md files from File Explorer and by drag and drop
@@ -74,7 +74,7 @@ Product: WinMD, Store ID 9P8C7S5SD3VP, identity `toevi.WinMD`. Packages: `build-
 
 > markdown; markdown editor; md viewer; readme editor; markdown preview; md to pdf; text editor
 
-**Copyright** (up to 200): `© 2026 Tomasz Masłowski` (same as CUE Divider - owner to confirm)
+**Copyright** (up to 200): `© 2026 Tomasz Masłowski` (confirmed by the owner)
 
 **What's new:** leave empty for the first version.
 
@@ -86,3 +86,7 @@ Files: `Store\screenshots\` (`tools\make_screenshots.ps1`).
 2. `2-preview.png`: `GitHub-style preview with a table of contents`
 3. `3-dark.png`: `Dark theme`
 4. `4-find.png`: `Find and replace`
+
+**runFullTrust justification** (Submission options > Restricted capabilities):
+
+> WinMD is a desktop Markdown editor built with WinUI 3 and the Windows App SDK (packaged desktop app, MSIX). runFullTrust is the standard capability for packaged Win32/WinUI 3 desktop apps; the Visual Studio template adds it and the app cannot start without it. It is used only to run the desktop app itself: open and save the .md files the user chooses, render the preview in WebView2, and export to PDF and HTML. The app installs no services or drivers, makes no system changes and collects no data. Source code: https://github.com/toevi/WinMD
