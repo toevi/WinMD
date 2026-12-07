@@ -14,7 +14,7 @@ Product: WinMD, Store ID 9P8C7S5SD3VP, identity `toevi.WinMD`. Packages: `build-
 - **System requirements:** Keyboard and mouse recommended; nothing minimum.
 - **Age rating (IARC):** utility app; no violence, sex, drugs, gambling, user interaction, location sharing,
   purchases. Expected result: 3+ / PEGI 3 / Everyone.
-- **Packages:** `WinMD_<ver>_x64.msix` and `WinMD_<ver>_arm64.msix` (not the `Dependencies\` folder).
+- **Packages:** `WinMD_<ver>_x64.msix` only (not the `Dependencies\` folder).
 - **Notes for certification:** "WinMD is a Markdown editor. No account or test data is needed. Open any .md file
   (File > Open, double-click in Explorer, or drag it onto the window). About > Create desktop shortcut creates a
   shortcut to the winmd.exe app execution alias, so .md files can be dropped onto it."
@@ -55,7 +55,7 @@ Product: WinMD, Store ID 9P8C7S5SD3VP, identity `toevi.WinMD`. Packages: `build-
 > WinMD works without the internet. No account, no ads, nothing is collected or sent. Your documents stay where you save them.
 >
 > GOOD TO KNOW
-> • Windows 10 (version 2004) or later, Windows 11, x64 and ARM64.
+> • Windows 10 (version 2004) or later, Windows 11 (x64).
 > • Images with a web address in your document are loaded from their server by the preview, like in a web browser.
 > • WinMD is free and open source under the MIT license: https://github.com/toevi/WinMD. There is no paid version, no in-app purchases and no donations. Bug reports and ideas: GitHub Issues (a hobby project, no guaranteed support).
 

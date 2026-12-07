@@ -26,7 +26,7 @@ Microsoft Store: [WinMD](https://apps.microsoft.com/detail/9P8C7S5SD3VP) (in pre
 
 ## Microsoft Store build (MSIX)
 
-The same project builds both flavours. Default is unpackaged (`WindowsPackageType=None`) for the Inno installer and winget. `build-msix.ps1` passes `-p:WindowsPackageType=MSIX` and writes unsigned `.msix` files (x64 + ARM64) to `installer\msix\` — the Store signs them, no certificate needed. The Store package bundles .NET (self-contained) and declares a dependency on the Windows App SDK 1.8 framework package, which the Store installs itself.
+The same project builds both flavours. Default is unpackaged (`WindowsPackageType=None`) for the Inno installer and winget. `build-msix.ps1` passes `-p:WindowsPackageType=MSIX` and writes an unsigned `.msix` (x64 only; ARM PCs run it through emulation) to `installer\msix\` — the Store signs them, no certificate needed. The Store package bundles .NET (self-contained) and declares a dependency on the Windows App SDK 1.8 framework package, which the Store installs itself.
 
 Differences in the packaged build, and why:
 
