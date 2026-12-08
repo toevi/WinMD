@@ -20,9 +20,17 @@ A lightweight Markdown editor and viewer for Windows — a plain `.exe` (install
 
 ## Installation
 
-Download **WinMD-Setup.exe** from the [latest release](https://github.com/toevi/WinMD/releases/latest) and run it, or `winget install toevi.WinMD`.
+**Main version — installer / winget** (the most downloaded one):
 
-Microsoft Store: [WinMD](https://apps.microsoft.com/detail/9P8C7S5SD3VP) (in preparation).
+```powershell
+winget install toevi.WinMD
+```
+
+or download **WinMD-Setup.exe** from the [latest release](https://github.com/toevi/WinMD/releases/latest) and run it. x64 and ARM64.
+
+**Microsoft Store** — an additional channel: [WinMD in the Microsoft Store](https://apps.microsoft.com/detail/9P8C7S5SD3VP) (live since 2026-12-08, x64 only; ARM PCs run it through emulation). It is built from the same source, and from 1.2.0 on both channels are released together with the same version number and the same features, so it does not matter which one you pick. The only differences are the ones the Store packaging forces, listed in [Microsoft Store build](#microsoft-store-build-msix) below. You only need one of them.
+
+All apps by the same developer: [tmfgroup.dev](https://tmfgroup.dev).
 
 ## Microsoft Store build (MSIX)
 

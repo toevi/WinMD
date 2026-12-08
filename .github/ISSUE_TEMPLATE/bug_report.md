@@ -22,7 +22,7 @@ What you expected to happen.
 If applicable, add screenshots to help explain the problem.
 
 **Environment**
-- WinMD version: [e.g. 1.1.0 — see Help → About]
+- WinMD version: [e.g. 1.2.0 — see Help → About]
 - Windows version: [e.g. Windows 11 23H2]
 - Architecture: [x64 / ARM64]
 

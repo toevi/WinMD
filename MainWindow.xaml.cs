@@ -483,7 +483,8 @@ public sealed partial class MainWindow : Window, IUiService
         });
         panel.Children.Add(new TextBlock
         {
-            Text = "Version 1.1.0",
+            // Taken from <Version> in WinMD.csproj, so About never lags behind a release.
+            Text = "Version " + (typeof(App).Assembly.GetName().Version?.ToString(3) ?? "?"),
             FontSize = 12,
             Opacity = 0.55,
             Margin = new Thickness(0, 2, 0, 10),

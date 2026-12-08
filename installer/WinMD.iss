@@ -1,5 +1,5 @@
 #define MyAppName      "WinMD"
-#define MyAppVersion   "1.1"
+#define MyAppVersion   "1.2"
 #define MyAppPublisher "tmfgroup"
 #define MyAppExeName   "WinMD.exe"
 #define MyAppId        "{B7C2E4F1-3A8D-4B6E-9F2C-1D5E8A7B0C3F}"
