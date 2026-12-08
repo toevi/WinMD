@@ -89,6 +89,6 @@ Files: `Store\screenshots\` (`tools\make_screenshots.ps1`).
 
 **runFullTrust justification** (Submission options > Restricted capabilities, max 500 characters - the source link below was cut off):
 
-**Publishing:** first submission sent 2026-12-07 with "Don't publish until I select Publish now" (owner tests first).
+**Publishing:** first submission sent 2026-12-07 with "Don't publish until I select Publish now" (owner tests first). Live in the Store as of 2026-12-08: https://apps.microsoft.com/detail/9P8C7S5SD3VP
 
 > WinMD is a desktop Markdown editor built with WinUI 3 and the Windows App SDK (packaged desktop app, MSIX). runFullTrust is the standard capability for packaged Win32/WinUI 3 desktop apps; the Visual Studio template adds it and the app cannot start without it. It is used only to run the desktop app itself: open and save the .md files the user chooses, render the preview in WebView2, and export to PDF and HTML. The app installs no services or drivers, makes no system changes and collects no data. Source code: https://github.com/toevi/WinMD
