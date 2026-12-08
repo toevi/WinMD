@@ -503,6 +503,16 @@ public sealed partial class MainWindow : Window, IUiService
         dev.Inlines.Add(new Microsoft.UI.Xaml.Documents.Run { Text = "Tomek Masłowski / tmfgroup" });
         panel.Children.Add(dev);
 
+        // Developer website listing all tmfgroup apps.
+        panel.Children.Add(new HyperlinkButton
+        {
+            Content = "tmfgroup.dev · all our apps",
+            NavigateUri = new Uri("https://tmfgroup.dev"),
+            FontSize = 12,
+            Padding = new Thickness(6, 2, 6, 2),
+            HorizontalAlignment = HorizontalAlignment.Center,
+        });
+
         panel.Children.Add(new TextBlock
         {
             Text = "© 2026  ·  Free and open source (MIT)",
