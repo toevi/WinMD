@@ -7,8 +7,10 @@ Product: WinMD, Store ID 9P8C7S5SD3VP, identity `toevi.WinMD`. Packages: `build-
 
 - **Pricing:** free, all 240 markets, public, discoverable, release as soon as possible.
 - **Category:** Productivity.
-- **Privacy:** "No, my product doesn't use any personal information"; privacy policy URL (required because of
-  `runFullTrust`): https://github.com/toevi/WinMD/blob/master/PRIVACY.md
+- **Privacy:** "Yes, my product uses personal information" (forced by Partner Center: with `runFullTrust` the answer
+  "No" switches back to "Yes" on save, checked 2026-12-08 in submission 2; WinMD collects no personal data, as
+  PRIVACY.md says); privacy policy URL (required because of `runFullTrust`):
+  https://github.com/toevi/WinMD/blob/master/PRIVACY.md
 - **Website:** https://github.com/toevi/WinMD - **Support:** https://github.com/toevi/WinMD/issues
 - **Declarations:** none ticked except "Customers can install this product to alternate drives".
 - **System requirements:** Keyboard and mouse recommended; nothing minimum.
