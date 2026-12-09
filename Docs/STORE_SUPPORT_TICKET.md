@@ -34,7 +34,7 @@ is published and shows the status "In the Microsoft Store" in Partner Center, bu
 - 2026-12-08: update 1.2.0.0 (submission 2) published.
 - 2026-12-09: submission 3 (listing change only) published; submission 4 sent with
   "Publish as soon as it passes certification".
-- [date]: WinMD still missing from search and from the publisher page.
+- 2026-12-09: submission 4 published; both WinMD and CUE Divider re-published the same day with identical settings. CUE Divider is still the first search result for its name, WinMD is still missing from search and from the publisher page.
 
 **Settings I have checked (Pricing and availability)**
 
