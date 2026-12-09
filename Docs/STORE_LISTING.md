@@ -96,6 +96,11 @@ Files: `Store\screenshots\` (`tools\make_screenshots.ps1`).
 **Automatic publishing (from the next update):** the hold is a per-submission setting, and a new submission copies it
 from the previous one (1.2.0 still needed a manual "Publish now"). In the next update open Submission options >
 Publishing hold options, select "Publish this submission as soon as it passes certification", Save, then submit.
+
+**Search (2026-12-09):** two days after going live WinMD was still missing from Store search and from the
+publisher page (the product page and winget `msstore` by ID worked; Partner Center settings were public and
+discoverable). Submission 3 was sent on 2026-12-09 with the same package 1.2.0.0 and one listing change
+("Developed by: toevi"), on manual publish hold, to get the listing re-processed. Version parity with winget kept.
 Later submissions inherit it.
 
 > WinMD is a desktop Markdown editor built with WinUI 3 and the Windows App SDK (packaged desktop app, MSIX). runFullTrust is the standard capability for packaged Win32/WinUI 3 desktop apps; the Visual Studio template adds it and the app cannot start without it. It is used only to run the desktop app itself: open and save the .md files the user chooses, render the preview in WebView2, and export to PDF and HTML. The app installs no services or drivers, makes no system changes and collects no data. Source code: https://github.com/toevi/WinMD
