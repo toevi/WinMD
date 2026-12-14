@@ -103,20 +103,21 @@ WinUI 3 app (Windows App SDK 1.8), unpackaged `.exe`, MVVM pattern.
   - the exception chain with HResult and stack.
 - **Redaction.** Paths in exception messages are replaced with `<path>`; document text is never written.
 - **Where exceptions are caught.**
-  - UI-thread callbacks: the UI `SynchronizationContext` is wrapped (`LoggingSynchronizationContext`). `TryEnqueue` and the editor timer go through `CrashGuard.Run`, which logs and then rethrows, so the app still ends as before rather than running on in an unknown state.
+  - UI-thread callbacks: the UI `SynchronizationContext` is wrapped (`LoggingSynchronizationContext`). `TryEnqueue` and the editor timer go through `CrashGuard.Run`, which logs and then rethrows, so behaviour stays as before. In practice an exception from a timer tick still ends the process, while one from an async void continuation left WinUI running (seen on 14.12 in both the unpackaged and the packaged build). The session marker is therefore never deleted on an exception, only on a normal close.
   - The XAML, AppDomain and unobserved-task handlers are also attached.
 - **Native crashes and hangs.** These reach no .NET handler. They are detected by `session.txt`, which records the startup stage and is deleted on a normal close; if it is still there on the next start, an `unexpected-exit-*` report records the last stage.
 - **When the user is told.** Only exception reports and failures during startup are announced on the next start, in a dialog with *Open folder* / *Report on GitHub*. An exit while fully running may be a Windows shutdown with the app open, so it stays in the folder only.
-- **Nothing is sent.** At most 10 reports are kept. The PRIVACY policy and Help were updated.
+- **Nothing is sent.** At most 3 reports per run and 10 in total are kept. The PRIVACY policy and Help were updated.
 - **Testing.** The environment variable `WINMD_TEST_CRASH=async|timer|native` throws (or fails fast) two seconds after start.
 
-**Checked** on Windows 11 26300, Debug x64, unpackaged:
+**Checked** on Windows 11 26300, Debug x64, unpackaged, and as a packaged (MSIX) Release build registered under a test identity (`toevi.WinMD.CrashTest`, next to the Store install):
 - `async` and `timer` each produce a report with the full stack, and the test path is redacted;
 - `native` leaves the marker, and the next start writes `unexpected-exit-running`;
 - the dialog appears after the crash.
+- the packaged build writes to `%LOCALAPPDATA%\Packages\<family>\LocalState\logs` and reports `store package: yes`;
+- after an async error the app keeps running and the session marker stays, so a later exit is still detected.
 
 **Not checked:**
-- the Store (MSIX) build and its `LocalFolder` path;
 - Windows 10, which is not tested (owner's decision);
 - a real native crash or hang outside the test variable.
 

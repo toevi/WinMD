@@ -25,7 +25,7 @@ internal static class CrashGuard
         }
         catch (Exception ex)
         {
-            CrashLog.Write(where, ex, terminating: true);
+            CrashLog.Write(where, ex);
             throw;
         }
     }

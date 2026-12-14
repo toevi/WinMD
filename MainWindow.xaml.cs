@@ -456,12 +456,12 @@ public sealed partial class MainWindow : Window, IUiService
 
         var dialog = new ContentDialog
         {
-            Title = "WinMD closed unexpectedly",
+            Title = "WinMD ran into a problem",
             Content = new TextBlock
             {
                 TextWrapping = TextWrapping.Wrap,
                 MaxWidth = 380,
-                Text = "Last time WinMD did not close normally. A short report was saved on this computer: "
+                Text = "Last time WinMD hit an error or did not start properly. A short report was saved on this computer: "
                      + "the app version, the Windows version and where in the code it stopped. It contains no text "
                      + "or names of your documents, and nothing has been sent.\n\n"
                      + "To help fix it, open the folder and attach the newest file to a bug report on GitHub.",

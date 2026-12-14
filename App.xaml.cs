@@ -21,7 +21,7 @@ public partial class App : Application
         _crashReportsSince = LastCrashNoticeTime();
         WinMD.Services.CrashLog.BeginSession();
         UnhandledException += (_, e) =>
-            WinMD.Services.CrashLog.Write("Application.UnhandledException", e.Exception, terminating: !e.Handled);
+            WinMD.Services.CrashLog.Write("Application.UnhandledException", e.Exception);
         InitializeComponent();
     }
 

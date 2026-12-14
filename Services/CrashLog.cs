@@ -35,7 +35,9 @@ public static class CrashLog
     private static readonly object Gate = new();
     private static string? _webView2;
     private static DateTime _sessionStart;
-    private static bool _written;
+    private static Exception? _lastReported;
+    private static int _reportsThisRun;
+    private const int MaxReportsPerRun = 3;
 
     public static string Folder => Dir;
 
@@ -69,9 +71,9 @@ public static class CrashLog
         catch { /* diagnostics must never stop the app */ }
 
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
-            Write("AppDomain.UnhandledException", e.ExceptionObject as Exception, e.IsTerminating);
+            Write("AppDomain.UnhandledException", e.ExceptionObject as Exception);
         TaskScheduler.UnobservedTaskException += (_, e) =>
-            Write("TaskScheduler.UnobservedTaskException", e.Exception, terminating: false);
+            Write("TaskScheduler.UnobservedTaskException", e.Exception);
 
         return previous;
     }
@@ -96,17 +98,30 @@ public static class CrashLog
         try { File.Delete(MarkerPath); } catch { }
     }
 
-    /// <summary>Writes an exception report. Safe to call from any thread, never throws.</summary>
-    public static void Write(string source, Exception? ex, bool terminating)
+    /// <summary>
+    /// Writes an exception report. Safe to call from any thread, never throws.
+    /// <para>
+    /// Whether the process then ends is not known here: an exception rethrown from a timer tick fails fast, but
+    /// one from an async void continuation was seen (2026-12-14) to leave WinUI running. So the session marker is
+    /// kept; if the process does end, the next start also finds the marker.
+    /// </para>
+    /// </summary>
+    public static void Write(string source, Exception? ex)
     {
+        lock (Gate)
+        {
+            // The same exception often reaches more than one handler; a loop of errors must not fill the disk.
+            if (ex is not null && ReferenceEquals(ex, _lastReported))
+                return;
+            if (_reportsThisRun >= MaxReportsPerRun)
+                return;
+            _lastReported = ex;
+            _reportsThisRun++;
+        }
         var sb = new StringBuilder();
         sb.Append("source: ").AppendLine(source);
-        sb.Append("terminating: ").AppendLine(terminating ? "yes" : "no");
         AppendException(sb, ex, 0);
         WriteReport("crash", sb.ToString());
-        // The report already explains this exit; a leftover marker would add a second, vaguer one.
-        if (terminating)
-            EndSession();
     }
 
     /// <summary>
@@ -134,9 +149,6 @@ public static class CrashLog
     {
         lock (Gate)
         {
-            // One report per run is enough; a crash often fires more than one handler.
-            if (_written && kind == "crash")
-                return;
             try
             {
                 Directory.CreateDirectory(Dir);
@@ -149,8 +161,6 @@ public static class CrashLog
                     .Append(body)
                     .ToString();
                 File.WriteAllText(Path.Combine(Dir, name), text);
-                if (kind == "crash")
-                    _written = true;
                 Prune();
             }
             catch { }

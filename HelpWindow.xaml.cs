@@ -190,8 +190,8 @@ public sealed partial class HelpWindow : Window
             "<b>⋮ → Share</b> sends the document to another app through the Windows share window, "
             + "as a Markdown file or as a PDF.");
 
-        Card(sb, "If WinMD closes unexpectedly",
-            "When WinMD stops because of an error, it saves a short report on this computer: the app version, "
+        Card(sb, "If WinMD runs into a problem",
+            "When WinMD hits an error or closes unexpectedly, it saves a short report on this computer: the app version, "
             + "the Windows version and where in the code it stopped. It contains no text or names of your documents, "
             + "and nothing is sent anywhere.",
             "On the next start WinMD tells you about it. <b>Open folder</b> shows the report; to help fix the problem, "
