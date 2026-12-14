@@ -76,6 +76,8 @@ WinUI 3 app (Windows App SDK 1.8), unpackaged `.exe`, MVVM pattern.
 | `Platforms/Windows/WindowsPdfExporter.cs` | PDF export via WebView2 |
 | `Models/MarkdownDocument.cs` | Document data carrier |
 | `Platforms/Windows/FileAssociation.cs` | `.md` file association registered in HKCU |
+| `Services/CrashLog.cs` | Local crash reports and the startup-stage marker (nothing is sent) |
+| `Platforms/Windows/CrashGuard.cs` | Logs exceptions in UI-thread callbacks before WinUI ends the process |
 
 ## Tech stack
 
@@ -88,6 +90,39 @@ WinUI 3 app (Windows App SDK 1.8), unpackaged `.exe`, MVVM pattern.
 [MIT](LICENSE)
 
 ## Fix history
+
+### Crash reports kept on the user's computer (2026-12-14)
+
+**Symptom.** Partner Center *Health* for 1.2.0 (30 days to 14.12): about 1.85% of sessions crashed and as many hung. There were 11 hits on 7 devices, mostly Windows 10 (5 on build 19044, 1 on 18363, 1 on 19045, plus 1 on Windows 11 22000). Every one was *Uncategorized* with no stack, so the cause could not be found.
+
+**Cause of the missing stack.** An exception thrown on the UI thread inside a DispatcherQueue callback never reaches `Application.UnhandledException` or `AppDomain.UnhandledException`. Callbacks include async void continuations, `TryEnqueue` lambdas and timer ticks. `CoreMessagingXP.dll` fails fast with `0xC000027B` (stowed exception), so Windows Error Reporting records a native crash in that DLL. This was checked on 14.12 with `WINMD_TEST_CRASH=timer`, before the guards were added.
+
+**Fix.**
+- **What is logged.** `Services/CrashLog.cs` writes `crash-*.txt` to `%LOCALAPPDATA%\WinMD\logs`, or to the package's `LocalFolder\logs` in the Store build. A report contains:
+  - the app version, whether it is the Store package, the Windows build and architecture, the .NET and WebView2 versions;
+  - the exception chain with HResult and stack.
+- **Redaction.** Paths in exception messages are replaced with `<path>`; document text is never written.
+- **Where exceptions are caught.**
+  - UI-thread callbacks: the UI `SynchronizationContext` is wrapped (`LoggingSynchronizationContext`). `TryEnqueue` and the editor timer go through `CrashGuard.Run`, which logs and then rethrows, so the app still ends as before rather than running on in an unknown state.
+  - The XAML, AppDomain and unobserved-task handlers are also attached.
+- **Native crashes and hangs.** These reach no .NET handler. They are detected by `session.txt`, which records the startup stage and is deleted on a normal close; if it is still there on the next start, an `unexpected-exit-*` report records the last stage.
+- **When the user is told.** Only exception reports and failures during startup are announced on the next start, in a dialog with *Open folder* / *Report on GitHub*. An exit while fully running may be a Windows shutdown with the app open, so it stays in the folder only.
+- **Nothing is sent.** At most 10 reports are kept. The PRIVACY policy and Help were updated.
+- **Testing.** The environment variable `WINMD_TEST_CRASH=async|timer|native` throws (or fails fast) two seconds after start.
+
+**Checked** on Windows 11 26300, Debug x64, unpackaged:
+- `async` and `timer` each produce a report with the full stack, and the test path is redacted;
+- `native` leaves the marker, and the next start writes `unexpected-exit-running`;
+- the dialog appears after the crash.
+
+**Not checked:**
+- the Store (MSIX) build and its `LocalFolder` path;
+- Windows 10, which is not tested (owner's decision);
+- a real native crash or hang outside the test variable.
+
+**Rejected.**
+- Sending reports automatically (App Center, a custom endpoint). It goes against the privacy policy ("no telemetry"), and the owner decided nothing is sent without the user.
+- Marking UI exceptions as handled and letting the app continue: the editor state after an unknown error is not trustworthy and could save a damaged document.
 
 ### Line breaks: lone CR on save, false "unsaved changes" (2026-12-07)
 

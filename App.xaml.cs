@@ -12,13 +12,22 @@ public partial class App : Application
     /// <summary>Serwis Markdown — używany także przez okno Pomocy.</summary>
     public static WinMD.Services.IMarkdownService? Markdown { get; private set; }
 
+    // Crash reports newer than this were not shown to the user yet.
+    private static DateTime _crashReportsSince;
+
     public App()
     {
+        // Before anything else, so a crash during startup is still recorded.
+        _crashReportsSince = LastCrashNoticeTime();
+        WinMD.Services.CrashLog.BeginSession();
+        UnhandledException += (_, e) =>
+            WinMD.Services.CrashLog.Write("Application.UnhandledException", e.Exception, terminating: !e.Handled);
         InitializeComponent();
     }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        WinMD.Services.CrashLog.Stage("OnLaunched: creating services");
         // Composition root (prosty, ręczny — bez kontenera DI).
         var settings = new WinMD.Services.JsonSettings();
         var markdown = new WinMD.Services.MarkdownService();
@@ -26,6 +35,7 @@ public partial class App : Application
         var files = new WinMD.Platforms.Windows.WindowsFileService();
         var pdf = new WinMD.Platforms.Windows.WindowsPdfExporter();
 
+        WinMD.Services.CrashLog.Stage("OnLaunched: creating the main window");
         var window = new MainWindow();           // MainWindow implementuje IUiService
         ViewModel = new WinMD.ViewModels.EditorViewModel(files, markdown, pdf, window, settings);
         window.Initialize(ViewModel);            // DataContext + podpięcie zdarzeń + motyw
@@ -38,9 +48,73 @@ public partial class App : Application
             WinMD.Platforms.Windows.FileAssociation.EnsureRegistered();
         WinMD.Platforms.Windows.UnsavedChangesGuard.Attach(window);
 
+        WinMD.Services.CrashLog.Stage("OnLaunched: activating the window");
         window.Activate();
+        window.Closed += (_, _) => WinMD.Services.CrashLog.EndSession();
+        WinMD.Services.CrashLog.Stage("running");
 
         _ = TryOpenFromCommandLineAsync();
+        _ = ShowCrashNoticeAsync(window);
+        TestCrashIfRequested(window);
+    }
+
+    private static async System.Threading.Tasks.Task ShowCrashNoticeAsync(MainWindow window)
+    {
+        if (WinMD.Services.CrashLog.ReportsSince(_crashReportsSince).Count == 0)
+            return;
+        SaveCrashNoticeTime();
+        await window.OfferCrashReportAsync(_crashReportsSince);
+    }
+
+    private static string NoticeFile => System.IO.Path.Combine(WinMD.Services.CrashLog.Folder, "notified.dat");
+
+    private static DateTime LastCrashNoticeTime()
+    {
+        try
+        {
+            if (System.IO.File.Exists(NoticeFile))
+                return System.IO.File.GetLastWriteTime(NoticeFile);
+        }
+        catch { }
+        return DateTime.MinValue;
+    }
+
+    private static void SaveCrashNoticeTime()
+    {
+        try { System.IO.File.WriteAllText(NoticeFile, DateTime.Now.ToString("O")); } catch { }
+    }
+
+    /// <summary>
+    /// Developer test of the crash report, two seconds after start. Environment variable WINMD_TEST_CRASH:
+    /// <c>async</c> throws in an async void method (the usual path of a UI-thread exception), <c>timer</c> throws in
+    /// a timer tick, <c>native</c> ends the process without any .NET handler (like a native crash).
+    /// </summary>
+    private static void TestCrashIfRequested(MainWindow window)
+    {
+        var mode = Environment.GetEnvironmentVariable("WINMD_TEST_CRASH");
+        if (string.IsNullOrEmpty(mode))
+            return;
+        var timer = window.CreateTimer(TimeSpan.FromSeconds(2), () =>
+        {
+            switch (mode)
+            {
+                case "native":
+                    Environment.FailFast("WINMD_TEST_CRASH=native");
+                    break;
+                case "async":
+                    ThrowLaterAsync();
+                    break;
+                default:
+                    throw new InvalidOperationException(@"WINMD_TEST_CRASH=timer, test path C:\Users\someone\secret.md");
+            }
+        });
+        timer.Start();
+    }
+
+    private static async void ThrowLaterAsync()
+    {
+        await System.Threading.Tasks.Task.Delay(100);
+        throw new InvalidOperationException(@"WINMD_TEST_CRASH=async, test path C:\Users\someone\secret.md");
     }
 
     /// <summary>True when running from an MSIX package (Microsoft Store build).</summary>

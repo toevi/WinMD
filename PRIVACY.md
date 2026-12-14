@@ -1,6 +1,6 @@
 # WinMD — Privacy Policy
 
-Last updated: 7 December 2026
+Last updated: 14 December 2026
 
 This policy covers WinMD for Windows in every form it is distributed: the Microsoft Store app, the
 installer from GitHub Releases and the winget package.
@@ -16,6 +16,12 @@ no analytics and no telemetry.
   you choose. WinMD never uploads them anywhere.
 - **Settings.** A few preferences (for example light or dark theme) are kept in a small file on
   your computer, in WinMD's own application data folder. Uninstalling the app removes it.
+- **Crash reports.** If WinMD closes because of an error, it writes a short text report to a
+  `logs` folder in the same application data folder: the app version, the Windows version and
+  where in WinMD's code the error happened. Paths are removed from error messages, and the report
+  contains no text or names of your documents. The report is never sent: on the next start WinMD
+  tells you it exists, and you decide whether to attach it to a bug report yourself. At most the
+  10 newest reports are kept, and uninstalling the app removes them.
 
 ## When WinMD uses the internet
 

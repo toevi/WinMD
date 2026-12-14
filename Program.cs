@@ -14,7 +14,9 @@ class Program
         {
             var ctx = new DispatcherQueueSynchronizationContext(
                 DispatcherQueue.GetForCurrentThread());
-            System.Threading.SynchronizationContext.SetSynchronizationContext(ctx);
+            // Wrapped so an exception in an async continuation is logged before WinUI ends the process.
+            System.Threading.SynchronizationContext.SetSynchronizationContext(
+                new WinMD.Platforms.Windows.LoggingSynchronizationContext(ctx));
             _ = new App();
         });
     }

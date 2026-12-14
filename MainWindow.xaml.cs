@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.Web.WebView2.Core;
+using WinMD.Platforms.Windows;
 using WinMD.Services;
 using WinMD.ViewModels;
 using Windows.ApplicationModel.DataTransfer;
@@ -159,7 +160,7 @@ public sealed partial class MainWindow : Window, IUiService
 
     private void OnSelectionRequested(int start, int length)
     {
-        DispatcherQueue.TryEnqueue(() =>
+        DispatcherQueue.TryEnqueueGuarded(() =>
         {
             // Suppress od razu — ustawienie Text też resetuje kursor i odpala SelectionChanged.
             _suppressSelectionSync = true;
@@ -194,7 +195,7 @@ public sealed partial class MainWindow : Window, IUiService
                     // Live przy pisaniu — focus edytora przewija/podświetla, potem oddajemy
                     // fokus polu szukania (przewinięcie zostaje), żeby można było dalej pisać.
                     MarkdownEditor.Focus(FocusState.Programmatic);
-                    DispatcherQueue.TryEnqueue(() => FindBox.Focus(FocusState.Programmatic));
+                    DispatcherQueue.TryEnqueueGuarded(() => FindBox.Focus(FocusState.Programmatic));
                 }
             }
         });
@@ -237,7 +238,7 @@ public sealed partial class MainWindow : Window, IUiService
             .GetKeyStateForCurrentThread(VirtualKey.Shift)
             .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
 
-    private void OnFocusFindRequested() => DispatcherQueue.TryEnqueue(() => FindBox.Focus(FocusState.Programmatic));
+    private void OnFocusFindRequested() => DispatcherQueue.TryEnqueueGuarded(() => FindBox.Focus(FocusState.Programmatic));
 
     // ───────────────────────── Podgląd (WebView2) ─────────────────────────
 
@@ -283,11 +284,11 @@ public sealed partial class MainWindow : Window, IUiService
         if (message == "drop-files")
         {
             var paths = e.AdditionalObjects?.OfType<CoreWebView2File>().Select(f => f.Path).ToList() ?? new List<string>();
-            DispatcherQueue.TryEnqueue(() => _ = OpenDroppedAsync(paths));
+            DispatcherQueue.TryEnqueueGuarded(() => _ = OpenDroppedAsync(paths));
             return;
         }
 
-        DispatcherQueue.TryEnqueue(() =>
+        DispatcherQueue.TryEnqueueGuarded(() =>
         {
             switch (message)
             {
@@ -395,7 +396,7 @@ public sealed partial class MainWindow : Window, IUiService
 
     public void Toast(string message)
     {
-        DispatcherQueue.TryEnqueue(async () =>
+        DispatcherQueue.TryEnqueueGuarded(async () =>
         {
             if (Root.XamlRoot is null)
                 return;
@@ -433,6 +434,68 @@ public sealed partial class MainWindow : Window, IUiService
     {
         var help = new HelpWindow(_vm.IsDarkTheme);
         help.Activate();
+    }
+
+    // ───────────────────────── Crash reports ─────────────────────────
+
+    /// <summary>
+    /// After a crash, tells the user once that a report was saved locally. Nothing is sent: the user can open
+    /// the folder and attach the file to a GitHub issue.
+    /// </summary>
+    public async Task OfferCrashReportAsync(DateTime since)
+    {
+        var reports = WinMD.Services.CrashLog.ReportsSince(since);
+        if (reports.Count == 0)
+            return;
+
+        // The dialog needs a XamlRoot, which exists only after the first layout pass.
+        for (int i = 0; i < 50 && Root.XamlRoot is null; i++)
+            await Task.Delay(100);
+        if (Root.XamlRoot is null)
+            return;
+
+        var dialog = new ContentDialog
+        {
+            Title = "WinMD closed unexpectedly",
+            Content = new TextBlock
+            {
+                TextWrapping = TextWrapping.Wrap,
+                MaxWidth = 380,
+                Text = "Last time WinMD did not close normally. A short report was saved on this computer: "
+                     + "the app version, the Windows version and where in the code it stopped. It contains no text "
+                     + "or names of your documents, and nothing has been sent.\n\n"
+                     + "To help fix it, open the folder and attach the newest file to a bug report on GitHub.",
+            },
+            PrimaryButtonText = "Open folder",
+            SecondaryButtonText = "Report on GitHub",
+            CloseButtonText = "Close",
+            DefaultButton = ContentDialogButton.Close,
+            XamlRoot = Root.XamlRoot,
+            RequestedTheme = _vm.IsDarkTheme ? ElementTheme.Dark : ElementTheme.Light,
+        };
+        var result = await dialog.ShowAsync();
+        if (result == ContentDialogResult.Primary)
+            OpenCrashFolder();
+        else if (result == ContentDialogResult.Secondary)
+            _ = global::Windows.System.Launcher.LaunchUriAsync(new Uri("https://github.com/toevi/WinMD/issues/new"));
+    }
+
+    private static void OpenCrashFolder()
+    {
+        try
+        {
+            System.IO.Directory.CreateDirectory(WinMD.Services.CrashLog.Folder);
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = "explorer.exe",
+                ArgumentList = { WinMD.Services.CrashLog.Folder },
+                UseShellExecute = false,
+            });
+        }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or System.IO.IOException or UnauthorizedAccessException)
+        {
+            // Nothing else to do: the folder path is also listed in Help.
+        }
     }
 
     // ───────────────────────── O programie ─────────────────────────
@@ -549,6 +612,17 @@ public sealed partial class MainWindow : Window, IUiService
         }
         panel.Children.Add(links);
 
+        // Local crash reports (nothing is sent); see CrashLog.
+        var crashLink = new HyperlinkButton
+        {
+            Content = "Crash reports folder",
+            FontSize = 12,
+            Padding = new Thickness(6, 2, 6, 2),
+            HorizontalAlignment = HorizontalAlignment.Center,
+        };
+        crashLink.Click += (_, _) => OpenCrashFolder();
+        panel.Children.Add(crashLink);
+
         // Store build only: the Start menu tile does not accept dropped files, this shortcut does.
         if (App.IsPackaged)
         {
@@ -661,7 +735,7 @@ public sealed partial class MainWindow : Window, IUiService
         var timer = DispatcherQueue.CreateTimer();
         timer.Interval = interval;
         timer.IsRepeating = false;
-        timer.Tick += (_, _) => onTick();
+        timer.Tick += (_, _) => WinMD.Platforms.Windows.CrashGuard.Run(onTick, "DispatcherQueueTimer.Tick");
         return new TimerLite(timer);
     }
 
