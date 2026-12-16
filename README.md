@@ -48,9 +48,11 @@ Rejected: submitting the existing Inno `WinMD-Setup.exe` as an *EXE/MSI app* —
 
 Tile images in `Assets\` are generated from `Resources\AppIcon\icon.png` by `tools\make_msix_assets.ps1`. Bump `Identity/@Version` in `Package.appxmanifest` before every Store submission.
 
-## Android beta
+## Android beta and Linux
 
-The Android version, **AndroidMD**, is currently in beta testing on Google Play. If you'd like to try it out, send an email with the subject **AndroidMD** to tomek.maselko@gmail.com and you'll be added to the tester list.
+The Android version, **AndroidMD**, is in closed testing on Google Play, and **we need more testers** before it can be published in the store. If you'd like to help, send an email with the subject **AndroidMD** to tomek.maselko@gmail.com and you'll be added to the tester list.
+
+A **Linux** version is planned and will be released later.
 
 ## Building from source
 
