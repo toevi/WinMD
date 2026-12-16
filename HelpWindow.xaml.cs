@@ -190,6 +190,12 @@ public sealed partial class HelpWindow : Window
             "<b>⋮ → Share</b> sends the document to another app through the Windows share window, "
             + "as a Markdown file or as a PDF.");
 
+        Card(sb, "Android and Linux",
+            "WinMD for Android, called <b>AndroidMD</b>, is in closed testing on Google Play and needs more testers "
+            + "before it can be published. To join, open <b>⋮ → About</b> and click <b>Become an Android tester</b>, "
+            + "or send an email with the subject <b>AndroidMD</b> to tomek.maselko@gmail.com.",
+            "A Linux version is planned for later.");
+
         Card(sb, "If WinMD runs into a problem",
             "When WinMD hits an error or closes unexpectedly, it saves a short report on this computer: the app version, "
             + "the Windows version and where in the code it stopped. It contains no text or names of your documents, "

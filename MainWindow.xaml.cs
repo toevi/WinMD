@@ -623,6 +623,28 @@ public sealed partial class MainWindow : Window, IUiService
         crashLink.Click += (_, _) => OpenCrashFolder();
         panel.Children.Add(crashLink);
 
+        // Recruiting testers for the Android version (AndroidMD, closed testing on Google Play).
+        panel.Children.Add(new TextBlock
+        {
+            Text = "WinMD for Android (AndroidMD) is in testing on Google Play and needs testers. "
+                 + "A Linux version will come later.",
+            FontSize = 12,
+            Opacity = 0.75,
+            TextWrapping = TextWrapping.Wrap,
+            TextAlignment = TextAlignment.Center,
+            MaxWidth = 300,
+            Margin = new Thickness(0, 10, 0, 0),
+            HorizontalAlignment = HorizontalAlignment.Center,
+        });
+        panel.Children.Add(new HyperlinkButton
+        {
+            Content = "Become an Android tester",
+            NavigateUri = new Uri("mailto:tomek.maselko@gmail.com?subject=AndroidMD"),
+            FontSize = 12,
+            Padding = new Thickness(6, 2, 6, 2),
+            HorizontalAlignment = HorizontalAlignment.Center,
+        });
+
         // Store build only: the Start menu tile does not accept dropped files, this shortcut does.
         if (App.IsPackaged)
         {
