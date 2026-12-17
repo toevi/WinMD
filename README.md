@@ -52,7 +52,7 @@ Tile images in `Assets\` are generated from `Resources\AppIcon\icon.png` by `too
 
 The Android version, **AndroidMD**, is in closed testing on Google Play, and **we need more testers** before it can be published in the store. If you'd like to help, send an email with the subject **AndroidMD** to tomek.maselko@gmail.com and you'll be added to the tester list.
 
-A **Linux** version is planned and will be released later.
+The **Linux** version, **LinMD**, is out as a beta: a `.deb` for amd64, tested on Linux Mint 22.3, with updates through a signed APT repository. Download it from [LinMD-Linux-Releases](https://github.com/toevi/LinMD-Linux-Releases/releases/latest); please report problems in [its Issues](https://github.com/toevi/LinMD-Linux-Releases/issues).
 
 ## Building from source
 
