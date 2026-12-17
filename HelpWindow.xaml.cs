@@ -194,7 +194,9 @@ public sealed partial class HelpWindow : Window
             "WinMD for Android, called <b>AndroidMD</b>, is in closed testing on Google Play and needs more testers "
             + "before it can be published. To join, open <b>⋮ → About</b> and click <b>Become an Android tester</b>, "
             + "or send an email with the subject <b>AndroidMD</b> to tomek.maselko@gmail.com.",
-            "A Linux version is planned for later.");
+            "The Linux version, <b>LinMD</b>, is out as a beta: a <code>.deb</code> for Linux Mint and other "
+            + "Debian-based systems, with updates through its own APT repository. Download it from "
+            + "github.com/toevi/LinMD-Linux-Releases, or with <b>⋮ → About → LinMD for Linux</b>.");
 
         Card(sb, "If WinMD runs into a problem",
             "When WinMD hits an error or closes unexpectedly, it saves a short report on this computer: the app version, "

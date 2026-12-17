@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using Markdig;
+using Markdig.Extensions.AutoIdentifiers;
 using Markdig.Renderers.Html;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
@@ -16,10 +17,19 @@ namespace WinMD.Services;
 public sealed class MarkdownService : IMarkdownService
 {
     // Pipeline budowany raz i współdzielony między wywołaniami.
-    private static readonly MarkdownPipeline Pipeline = new MarkdownPipelineBuilder()
-        .UseAdvancedExtensions()
-        .UseSoftlineBreakAsHardlineBreak()
-        .Build();
+    private static readonly MarkdownPipeline Pipeline = BuildPipeline();
+
+    private static MarkdownPipeline BuildPipeline()
+    {
+        var builder = new MarkdownPipelineBuilder()
+            .UseAdvancedExtensions()
+            .UseSoftlineBreakAsHardlineBreak();
+        // GitHub-style heading ids keep non-ASCII letters (#długa-lista), so hand-written anchor links work
+        // as they do on GitHub. The default (AllowOnlyAscii) turned "Długa lista" into #duga-lista. Issue #2.
+        builder.Extensions.ReplaceOrAdd<AutoIdentifierExtension>(
+            new AutoIdentifierExtension(AutoIdentifierOptions.GitHub));
+        return builder.Build();
+    }
 
     // Token zastępczy podmieniany na wyrenderowane HTML.
     private const string BodyPlaceholder = "%%BODY%%";

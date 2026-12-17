@@ -197,8 +197,52 @@ public sealed partial class MainWindow : Window, IUiService
                     MarkdownEditor.Focus(FocusState.Programmatic);
                     DispatcherQueue.TryEnqueueGuarded(() => FindBox.Focus(FocusState.Programmatic));
                 }
+
+                // The TextBox scrolls to the selection only if it keeps focus long enough; during live search focus
+                // goes straight back to the find box and the match stayed off-screen. Scroll explicitly (issue #3).
+                DispatcherQueue.TryEnqueueGuarded(() => BringEditorSelectionIntoView(safeStart));
             }
         });
+    }
+
+    private ScrollViewer? _editorScroller;
+
+    /// <summary>Scrolls the editor so that the character at <paramref name="index"/> is visible.</summary>
+    private void BringEditorSelectionIntoView(int index)
+    {
+        _editorScroller ??= FindDescendant<ScrollViewer>(MarkdownEditor);
+        if (_editorScroller is null)
+            return;
+
+        var textLength = MarkdownEditor.Text?.Length ?? 0;
+        if (textLength == 0)
+            return;
+        Rect rect;
+        try { rect = MarkdownEditor.GetRectFromCharacterIndex(Math.Clamp(index, 0, textLength - 1), false); }
+        catch (ArgumentException) { return; }
+
+        // rect is in text coordinates (from the top of the whole text, not of the visible part); checked on
+        // 2026-12-17: a match above the viewport has a small positive Top. Visible = inside [offset, offset+viewport].
+        double viewport = _editorScroller.ViewportHeight;
+        double offset = _editorScroller.VerticalOffset;
+        if (rect.Top >= offset && rect.Bottom <= offset + viewport)
+            return;
+        double target = rect.Top - viewport / 3;
+        _editorScroller.ChangeView(null, Math.Max(0, target), null, disableAnimation: true);
+    }
+
+    private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject
+    {
+        int count = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(root);
+        for (int i = 0; i < count; i++)
+        {
+            var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(root, i);
+            if (child is T match)
+                return match;
+            if (FindDescendant<T>(child) is { } deeper)
+                return deeper;
+        }
+        return null;
     }
 
     private void OnToggleReplace(object sender, RoutedEventArgs e)
@@ -627,7 +671,7 @@ public sealed partial class MainWindow : Window, IUiService
         panel.Children.Add(new TextBlock
         {
             Text = "WinMD for Android (AndroidMD) is in testing on Google Play and needs testers. "
-                 + "A Linux version will come later.",
+                 + "On Linux it is LinMD (beta).",
             FontSize = 12,
             Opacity = 0.75,
             TextWrapping = TextWrapping.Wrap,
@@ -640,6 +684,14 @@ public sealed partial class MainWindow : Window, IUiService
         {
             Content = "Become an Android tester",
             NavigateUri = new Uri("mailto:tomek.maselko@gmail.com?subject=AndroidMD"),
+            FontSize = 12,
+            Padding = new Thickness(6, 2, 6, 2),
+            HorizontalAlignment = HorizontalAlignment.Center,
+        });
+        panel.Children.Add(new HyperlinkButton
+        {
+            Content = "LinMD for Linux",
+            NavigateUri = new Uri("https://github.com/toevi/LinMD-Linux-Releases/releases/latest"),
             FontSize = 12,
             Padding = new Thickness(6, 2, 6, 2),
             HorizontalAlignment = HorizontalAlignment.Center,

@@ -93,6 +93,25 @@ WinUI 3 app (Windows App SDK 1.8), unpackaged `.exe`, MVVM pattern.
 
 ## Fix history
 
+### Find in the editor did not scroll during live search; anchor links with accented letters (2026-12-17)
+
+Both were found while building LinMD, the Linux edition (issues #2 and #3).
+
+**Find did not scroll.** Typing in the find box selected the match but left it off-screen when it was outside the visible text. F3, Shift+F3 and the arrows were fine. The cause is that the WinUI `TextBox` scrolls to the selection only while it has focus, and during live search focus goes straight back to the find box.
+
+- **Fix.** After every find selection, `BringEditorSelectionIntoView` uses `GetRectFromCharacterIndex` and the inner `ScrollViewer` (`ChangeView`) to scroll explicitly, placing the match a third of the way down.
+- **Coordinates.** The rectangle is in text coordinates, measured from the top of the whole text rather than from the visible part. A first version that treated it as viewport-relative could not scroll back up.
+- **Checked** on a 200-line file:
+  - live search to the end, to the top and to the middle;
+  - F3 from the start.
+
+**Anchor links with non-ASCII letters did not jump.** A hand-written link `[x](#długa-lista)` did nothing in the preview.
+
+- **Cause.** `UseAdvancedExtensions()` uses `AutoIdentifierOptions.Default` (`AllowOnlyAscii`), which turned `## Długa lista` into `#duga-lista`.
+- **Fix.** The pipeline now replaces the extension with `AutoIdentifierOptions.GitHub` (`#długa-lista`, `#zażółć-gęślą-jaźń`), the form `.md` files written for GitHub use. The Contents box reads the same ids.
+- **Checked:** the generated ids, on the real `MarkdownService`.
+- **Not checked in WinMD:** clicking such a link in the preview. It was checked in LinMD, which uses the same `MarkdownService`.
+
 ### Crash reports kept on the user's computer (2026-12-14)
 
 **Symptom.** Partner Center *Health* for 1.2.0 (30 days to 14.12): about 1.85% of sessions crashed and as many hung. There were 11 hits on 7 devices, mostly Windows 10 (5 on build 19044, 1 on 18363, 1 on 19045, plus 1 on Windows 11 22000). Every one was *Uncategorized* with no stack, so the cause could not be found.
