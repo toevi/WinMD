@@ -113,6 +113,8 @@ Both were found while building LinMD, the Linux edition (issues #2 and #3).
 - **Fix.** The pipeline now replaces the extension with `AutoIdentifierOptions.GitHub` (`#długa-lista`, `#zażółć-gęślą-jaźń`), the form `.md` files written for GitHub use. The Contents box reads the same ids.
 - **Checked:** the generated ids, on the real `MarkdownService`.
 - **Not checked in WinMD:** clicking such a link in the preview. It was checked in LinMD, which uses the same `MarkdownService`.
+- **Follow-up, 2026-12-19 (issue #5).** Markdig percent-encodes non-ASCII letters in `href` (`#d%C5%82uga-lista`) but not in the id, so the preview click script did not find the heading. It fell back to the browser's own jump, without smooth scrolling. The script now runs `decodeURIComponent` on the fragment before `getElementById`.
+  - **Checked** with a simulated click on the real `MarkdownService` output in Edge (Chromium, like WebView2): the old script left the click unhandled (`defaultPrevented=false`), the new one handles it (`true`).
 
 ### Crash reports kept on the user's computer (2026-12-14)
 

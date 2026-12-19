@@ -179,7 +179,10 @@ h1, h2, h3, h4, h5, h6 { scroll-margin-top: 12px; }
 document.addEventListener('click', function (ev) {
   var a = ev.target.closest('a[href^=""#""]');
   if (!a) return;
-  var el = document.getElementById(a.getAttribute('href').slice(1));
+  // Markdig percent-encodes non-ASCII letters in href (#d%C5%82uga-lista) but not in the id (issue #5).
+  var id = a.getAttribute('href').slice(1);
+  try { id = decodeURIComponent(id); } catch (e) { }
+  var el = document.getElementById(id);
   if (el) { ev.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 });
 </script>
