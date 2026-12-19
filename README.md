@@ -91,7 +91,7 @@ WinUI 3 app (Windows App SDK 1.8), unpackaged `.exe`, MVVM pattern.
 
 WinMD is released under the [MIT](LICENSE) license.
 
-It uses Markdig (BSD-2-Clause), CommunityToolkit.Mvvm (MIT), the Windows App SDK (Microsoft Software License Terms) and, in the Microsoft Store build, the bundled .NET runtime (MIT). Their notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Both `LICENSE` and `THIRD-PARTY-NOTICES.txt` are installed next to `WinMD.exe` by the installer and are included in the Store package; **⋮ → About → Licenses** opens the notices.
+It uses Markdig (BSD-2-Clause), CommunityToolkit.Mvvm (MIT), the Windows App SDK (Microsoft Software License Terms) and, in the Microsoft Store build, the bundled .NET runtime (MIT). Their notices are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Both `LICENSE` and `THIRD-PARTY-NOTICES.txt` are installed next to `WinMD.exe` by the installer and are included in the Store package; **⋮ → About → Licenses** opens both files from the installation folder (no internet needed).
 
 ## Fix history
 

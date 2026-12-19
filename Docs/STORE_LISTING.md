@@ -89,6 +89,378 @@ Files: `Store\screenshots\` (`tools\make_screenshots.ps1`).
 3. `3-dark.png`: `Dark theme`
 4. `4-find.png`: `Find and replace`
 
+## Store listing: What's new in 1.2.3 (up to 1500 characters, every language)
+
+Paste into each language's **What's new in this version**.
+
+**English (United States):**
+
+> Licenses: About > Licenses opens WinMD's license and the third-party licenses, which are now installed with the app. Also in recent updates: find in the editor scrolls to the match while you type, links to headings with accented letters work, and if WinMD stops because of an error it keeps a short report on your computer (nothing is sent).
+
+## Additional Store listing languages (from 1.2.3, owner's decision 2026-12-10)
+
+Partner Center > the submission > Store listings > **Add/remove languages**: add Polish (pl-PL), Spanish (es-ES), German (de-DE), French (fr-FR), Portuguese (Brazil) (pt-BR) and Italian (it-IT). No Russian (owner). The package is English-only, so each language uses the same screenshots (`Store\screenshots\`, the English captions can stay) and the copyright `© 2026 Tomasz Masłowski`. Each text says the app itself is in English. Lengths checked: short description ≤ 270, features ≤ 200, 7 search terms ≤ 40 characters and ≤ 21 words.
+
+### Polski (pl-PL)
+
+**Product name:** `WinMD`
+
+**Short description:**
+
+> Szybki, lekki edytor i przeglądarka Markdown dla Windows. Pisz z paskiem formatowania, oglądaj podgląd w stylu GitHuba w jasnym lub ciemnym motywie, szukaj i zamieniaj, eksportuj do PDF lub HTML. Darmowy i otwarty: bez reklam, konta i zakupów.
+
+**Description:**
+
+> WinMD to prosty, szybki edytor i przeglądarka Markdown dla Windows. Otwórz README, notatki lub dokumentację i zobacz dokładnie, jak będą wyglądać, albo napisz nowy dokument z paskiem formatowania i jednym skrótem przełącz się na sformatowany podgląd.
+>
+> PISANIE I CZYTANIE
+> • Edytor z paskiem formatowania: pogrubienie, kursywa, nagłówki, listy, linki i kod
+> • Podgląd w przejrzystym układzie w stylu GitHuba, ze spisem treści, w jasnym lub ciemnym motywie
+> • Przełączanie między edytorem a podglądem skrótem Ctrl+E
+> • Cofanie i ponawianie, które traktuje serię pisania jako jeden krok
+>
+> SZUKANIE, ZAMIANA, EKSPORT
+> • Szukanie i zamiana w edytorze
+> • Szukanie w sformatowanym podglądzie
+> • Eksport do PDF, który wygląda jak podgląd, albo do HTML
+> • Udostępnianie jako plik Markdown lub PDF przez okno udostępniania Windows
+>
+> OTWIERA PLIKI TAK, JAK SIĘ SPODZIEWASZ
+> • Dwuklik na pliku .md w Eksploratorze otwiera go w WinMD
+> • Przeciągnij plik .md, .markdown lub .txt na okno
+> • Skrót na pulpicie, na który można upuszczać pliki, tworzony jednym kliknięciem w oknie „O programie”
+>
+> WYGODNY Z KLAWIATURY
+> Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+P (PDF), Ctrl+B, Ctrl+I, Ctrl+E, Ctrl+F, Ctrl+H, F3 i Shift+F3. F1 otwiera ściągę ze składnią Markdown i przykładami na żywo.
+>
+> PRYWATNY
+> WinMD działa bez internetu. Bez konta, bez reklam, nic nie jest zbierane ani wysyłane. Twoje dokumenty zostają tam, gdzie je zapiszesz.
+>
+> DOBRZE WIEDZIEĆ
+> • Windows 10 (wersja 2004) lub nowszy, Windows 11 (x64).
+> • Aplikacja jest po angielsku.
+> • Obrazy z adresem internetowym w dokumencie podgląd pobiera z ich serwera, tak jak przeglądarka.
+> • WinMD jest darmowy i otwarty na licencji MIT: https://github.com/toevi/WinMD. Nie ma wersji płatnej, zakupów w aplikacji ani darowizn. Błędy i pomysły: GitHub Issues (projekt hobbystyczny, bez gwarantowanego wsparcia).
+
+**Product features:**
+
+> Pasek formatowania: pogrubienie, kursywa, nagłówki, listy, linki i kod
+> Podgląd w stylu GitHuba ze spisem treści, jasny i ciemny motyw
+> Szukanie i zamiana w edytorze, szukanie w podglądzie
+> Eksport do PDF i HTML
+> Otwiera pliki .md z Eksploratora i przez przeciągnięcie
+> Ściąga ze składnią Markdown z przykładami na żywo (F1)
+> Działa offline, bez reklam i konta
+> Darmowy i otwarty (MIT), bez zakupów i darowizn
+
+**Search terms:**
+
+> markdown; edytor markdown; przeglądarka md; edytor readme; podgląd markdown; md do pdf; edytor tekstu
+
+**What's new in this version:**
+
+> Licencje: About > Licenses otwiera licencję WinMD i licencje użytych bibliotek, które są teraz instalowane razem z aplikacją. W ostatnich aktualizacjach także: szukanie w edytorze przewija do trafienia podczas pisania, działają linki do nagłówków z polskimi literami, a gdy WinMD zatrzyma się z powodu błędu, zapisuje krótki raport na komputerze (nic nie jest wysyłane).
+
+### Español (es-ES)
+
+**Product name:** `WinMD`
+
+**Short description:**
+
+> Editor y visor de Markdown rápido y ligero para Windows. Escribe con una barra de formato, consulta una vista previa al estilo de GitHub en tema claro u oscuro, busca y reemplaza, exporta a PDF o HTML. Gratis y de código abierto: sin anuncios, cuenta ni compras.
+
+**Description:**
+
+> WinMD es un editor y visor de Markdown sencillo y rápido para Windows. Abre un README, tus notas o documentación y mira exactamente cómo se verán, o escribe un documento nuevo con una barra de formato y pasa a la vista previa con un solo atajo.
+>
+> ESCRIBIR Y LEER
+> • Editor con barra de formato: negrita, cursiva, encabezados, listas, enlaces y código
+> • Vista previa limpia al estilo de GitHub, con índice de contenidos, en tema claro u oscuro
+> • Cambia entre el editor y la vista previa con Ctrl+E
+> • Deshacer y rehacer que tratan una racha de escritura como un solo paso
+>
+> BUSCAR, REEMPLAZAR, EXPORTAR
+> • Buscar y reemplazar en el editor
+> • Buscar en la vista previa con formato
+> • Exportar a PDF con el mismo aspecto que la vista previa, o a HTML
+> • Compartir como archivo Markdown o PDF desde la ventana de compartir de Windows
+>
+> ABRE TUS ARCHIVOS COMO ESPERAS
+> • Doble clic en un archivo .md en el Explorador de archivos para abrirlo en WinMD
+> • Arrastra un archivo .md, .markdown o .txt a la ventana
+> • Un acceso directo en el escritorio sobre el que soltar archivos, creado con un clic desde «About»
+>
+> CÓMODO CON EL TECLADO
+> Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+P (PDF), Ctrl+B, Ctrl+I, Ctrl+E, Ctrl+F, Ctrl+H, F3 y Mayús+F3. F1 abre una chuleta de sintaxis Markdown con ejemplos en vivo.
+>
+> PRIVADO
+> WinMD funciona sin internet. Sin cuenta, sin anuncios, no se recopila ni se envía nada. Tus documentos se quedan donde los guardes.
+>
+> CONVIENE SABER
+> • Windows 10 (versión 2004) o posterior, Windows 11 (x64).
+> • La aplicación está en inglés.
+> • Las imágenes con dirección web en tu documento se cargan desde su servidor en la vista previa, como en un navegador.
+> • WinMD es gratis y de código abierto con licencia MIT: https://github.com/toevi/WinMD. No hay versión de pago, compras dentro de la aplicación ni donaciones. Errores e ideas: GitHub Issues (proyecto personal, sin soporte garantizado).
+
+**Product features:**
+
+> Barra de formato: negrita, cursiva, encabezados, listas, enlaces y código
+> Vista previa al estilo de GitHub con índice, tema claro y oscuro
+> Buscar y reemplazar en el editor, buscar en la vista previa
+> Exportar a PDF y HTML
+> Abre archivos .md desde el Explorador y arrastrándolos
+> Chuleta de sintaxis Markdown con ejemplos en vivo (F1)
+> Funciona sin conexión, sin anuncios ni cuenta
+> Gratis y de código abierto (MIT), sin compras ni donaciones
+
+**Search terms:**
+
+> markdown; editor markdown; visor md; editor readme; vista previa markdown; md a pdf; editor de texto
+
+**What's new in this version:**
+
+> Licencias: About > Licenses abre la licencia de WinMD y las de los componentes de terceros, que ahora se instalan con la aplicación. Además, en las últimas versiones: la búsqueda en el editor se desplaza al resultado mientras escribes, funcionan los enlaces a encabezados con acentos y, si WinMD se detiene por un error, guarda un breve informe en tu equipo (no se envía nada).
+
+### Deutsch (de-DE)
+
+**Product name:** `WinMD`
+
+**Short description:**
+
+> Schneller, schlanker Markdown-Editor und -Viewer für Windows. Schreiben mit Formatierungsleiste, Vorschau im GitHub-Stil mit hellem oder dunklem Design, Suchen und Ersetzen, Export nach PDF oder HTML. Kostenlos und Open Source: keine Werbung, kein Konto, keine Käufe.
+
+**Description:**
+
+> WinMD ist ein einfacher, schneller Markdown-Editor und -Viewer für Windows. Öffne ein README, Notizen oder eine Dokumentation und sieh genau, wie sie aussehen, oder schreibe ein neues Dokument mit der Formatierungsleiste und wechsle mit einem Tastendruck zur formatierten Vorschau.
+>
+> SCHREIBEN UND LESEN
+> • Editor mit Formatierungsleiste: fett, kursiv, Überschriften, Listen, Links und Code
+> • Vorschau in einem klaren Layout im GitHub-Stil, mit Inhaltsverzeichnis, in hellem oder dunklem Design
+> • Mit Strg+E zwischen Editor und Vorschau wechseln
+> • Rückgängig und Wiederholen fassen eine Tippfolge zu einem Schritt zusammen
+>
+> SUCHEN, ERSETZEN, EXPORTIEREN
+> • Suchen und Ersetzen im Editor
+> • Suchen in der formatierten Vorschau
+> • Export nach PDF im Aussehen der Vorschau oder nach HTML
+> • Teilen als Markdown-Datei oder PDF über das Windows-Teilen-Fenster
+>
+> ÖFFNET DATEIEN WIE ERWARTET
+> • Doppelklick auf eine .md-Datei im Datei-Explorer öffnet sie in WinMD
+> • Eine .md-, .markdown- oder .txt-Datei auf das Fenster ziehen
+> • Eine Desktopverknüpfung, auf die man Dateien ziehen kann, mit einem Klick unter „About“ erstellt
+>
+> TASTATURFREUNDLICH
+> Strg+N, Strg+O, Strg+S, Strg+P (PDF), Strg+B, Strg+I, Strg+E, Strg+F, Strg+H, F3 und Umschalt+F3. F1 öffnet einen Spickzettel zur Markdown-Syntax mit Live-Beispielen.
+>
+> PRIVAT
+> WinMD funktioniert ohne Internet. Kein Konto, keine Werbung, nichts wird gesammelt oder gesendet. Deine Dokumente bleiben dort, wo du sie speicherst.
+>
+> GUT ZU WISSEN
+> • Windows 10 (Version 2004) oder neuer, Windows 11 (x64).
+> • Die App ist auf Englisch.
+> • Bilder mit Webadresse im Dokument lädt die Vorschau von ihrem Server, wie ein Webbrowser.
+> • WinMD ist kostenlos und Open Source unter der MIT-Lizenz: https://github.com/toevi/WinMD. Es gibt keine Bezahlversion, keine In-App-Käufe und keine Spenden. Fehler und Ideen: GitHub Issues (Hobbyprojekt, kein garantierter Support).
+
+**Product features:**
+
+> Formatierungsleiste für fett, kursiv, Überschriften, Listen, Links und Code
+> Vorschau im GitHub-Stil mit Inhaltsverzeichnis, helles und dunkles Design
+> Suchen und Ersetzen im Editor, Suchen in der Vorschau
+> Export nach PDF und HTML
+> Öffnet .md-Dateien aus dem Datei-Explorer und per Drag & Drop
+> Markdown-Spickzettel mit Live-Beispielen (F1)
+> Funktioniert offline, ohne Werbung und Konto
+> Kostenlos und Open Source (MIT), ohne Käufe oder Spenden
+
+**Search terms:**
+
+> markdown; markdown editor; md viewer; readme editor; markdown vorschau; md zu pdf; texteditor
+
+**What's new in this version:**
+
+> Lizenzen: About > Licenses öffnet die Lizenz von WinMD und die Lizenzen der Drittkomponenten, die jetzt mit der App installiert werden. Außerdem in den letzten Updates: Die Suche im Editor scrollt beim Tippen zum Treffer, Links zu Überschriften mit Umlauten funktionieren, und wenn WinMD wegen eines Fehlers stoppt, speichert es einen kurzen Bericht auf dem Computer (nichts wird gesendet).
+
+### Français (fr-FR)
+
+**Product name:** `WinMD`
+
+**Short description:**
+
+> Éditeur et visionneuse Markdown rapide et léger pour Windows. Écrivez avec une barre de mise en forme, voyez un aperçu façon GitHub en thème clair ou sombre, recherchez et remplacez, exportez en PDF ou HTML. Gratuit et open source : sans pub, compte ni achat.
+
+**Description:**
+
+> WinMD est un éditeur et une visionneuse Markdown simples et rapides pour Windows. Ouvrez un README, des notes ou une documentation et voyez exactement leur rendu, ou rédigez un nouveau document avec la barre de mise en forme et passez à l'aperçu mis en forme d'un seul raccourci.
+>
+> ÉCRIRE ET LIRE
+> • Éditeur avec barre de mise en forme : gras, italique, titres, listes, liens et code
+> • Aperçu clair façon GitHub, avec table des matières, en thème clair ou sombre
+> • Passez de l'éditeur à l'aperçu avec Ctrl+E
+> • Annuler et rétablir regroupent une série de frappes en une seule étape
+>
+> RECHERCHER, REMPLACER, EXPORTER
+> • Rechercher et remplacer dans l'éditeur
+> • Rechercher dans l'aperçu mis en forme
+> • Exporter en PDF avec le même rendu que l'aperçu, ou en HTML
+> • Partager en fichier Markdown ou PDF via la fenêtre de partage de Windows
+>
+> OUVRE VOS FICHIERS COMME PRÉVU
+> • Double-cliquez sur un fichier .md dans l'Explorateur de fichiers pour l'ouvrir dans WinMD
+> • Faites glisser un fichier .md, .markdown ou .txt sur la fenêtre
+> • Un raccourci sur le Bureau sur lequel déposer des fichiers, créé en un clic depuis « About »
+>
+> PRATIQUE AU CLAVIER
+> Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+P (PDF), Ctrl+B, Ctrl+I, Ctrl+E, Ctrl+F, Ctrl+H, F3 et Maj+F3. F1 ouvre un aide-mémoire de la syntaxe Markdown avec des exemples en direct.
+>
+> PRIVÉ
+> WinMD fonctionne sans internet. Pas de compte, pas de pub, rien n'est collecté ni envoyé. Vos documents restent là où vous les enregistrez.
+>
+> BON À SAVOIR
+> • Windows 10 (version 2004) ou ultérieur, Windows 11 (x64).
+> • L'application est en anglais.
+> • Les images avec une adresse web dans votre document sont chargées depuis leur serveur par l'aperçu, comme dans un navigateur.
+> • WinMD est gratuit et open source sous licence MIT : https://github.com/toevi/WinMD. Pas de version payante, d'achats intégrés ni de dons. Bugs et idées : GitHub Issues (projet personnel, sans support garanti).
+
+**Product features:**
+
+> Barre de mise en forme : gras, italique, titres, listes, liens et code
+> Aperçu façon GitHub avec table des matières, thème clair et sombre
+> Rechercher et remplacer dans l'éditeur, rechercher dans l'aperçu
+> Export en PDF et HTML
+> Ouvre les fichiers .md depuis l'Explorateur et par glisser-déposer
+> Aide-mémoire Markdown avec exemples en direct (F1)
+> Fonctionne hors ligne, sans pub ni compte
+> Gratuit et open source (MIT), sans achats ni dons
+
+**Search terms:**
+
+> markdown; éditeur markdown; visionneuse md; éditeur readme; aperçu markdown; md en pdf; éditeur de texte
+
+**What's new in this version:**
+
+> Licences : About > Licenses ouvre la licence de WinMD et celles des composants tiers, désormais installées avec l'application. Aussi dans les dernières mises à jour : la recherche dans l'éditeur fait défiler jusqu'au résultat pendant la frappe, les liens vers des titres avec accents fonctionnent et, si WinMD s'arrête à cause d'une erreur, il garde un court rapport sur votre ordinateur (rien n'est envoyé).
+
+### Português (Brasil) (pt-BR)
+
+**Product name:** `WinMD`
+
+**Short description:**
+
+> Editor e visualizador de Markdown rápido e leve para Windows. Escreva com uma barra de formatação, veja uma prévia no estilo do GitHub em tema claro ou escuro, localize e substitua, exporte para PDF ou HTML. Grátis e de código aberto: sem anúncios, conta ou compras.
+
+**Description:**
+
+> WinMD é um editor e visualizador de Markdown simples e rápido para Windows. Abra um README, anotações ou documentação e veja exatamente como vão ficar, ou escreva um documento novo com a barra de formatação e mude para a prévia formatada com um único atalho.
+>
+> ESCREVER E LER
+> • Editor com barra de formatação: negrito, itálico, títulos, listas, links e código
+> • Prévia limpa no estilo do GitHub, com sumário, em tema claro ou escuro
+> • Alterne entre o editor e a prévia com Ctrl+E
+> • Desfazer e refazer tratam uma sequência de digitação como um único passo
+>
+> LOCALIZAR, SUBSTITUIR, EXPORTAR
+> • Localizar e substituir no editor
+> • Localizar na prévia formatada
+> • Exportar para PDF com a mesma aparência da prévia, ou para HTML
+> • Compartilhar como arquivo Markdown ou PDF pela janela de compartilhamento do Windows
+>
+> ABRE SEUS ARQUIVOS COMO VOCÊ ESPERA
+> • Clique duas vezes em um arquivo .md no Explorador de Arquivos para abri-lo no WinMD
+> • Arraste um arquivo .md, .markdown ou .txt para a janela
+> • Um atalho na área de trabalho onde você pode soltar arquivos, criado com um clique em "About"
+>
+> PRÁTICO NO TECLADO
+> Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+P (PDF), Ctrl+B, Ctrl+I, Ctrl+E, Ctrl+F, Ctrl+H, F3 e Shift+F3. F1 abre um guia rápido da sintaxe Markdown com exemplos ao vivo.
+>
+> PRIVADO
+> O WinMD funciona sem internet. Sem conta, sem anúncios, nada é coletado ou enviado. Seus documentos ficam onde você os salvar.
+>
+> BOM SABER
+> • Windows 10 (versão 2004) ou posterior, Windows 11 (x64).
+> • O aplicativo está em inglês.
+> • Imagens com endereço da web no seu documento são carregadas do servidor delas pela prévia, como em um navegador.
+> • O WinMD é grátis e de código aberto sob a licença MIT: https://github.com/toevi/WinMD. Não há versão paga, compras no aplicativo nem doações. Erros e ideias: GitHub Issues (projeto pessoal, sem suporte garantido).
+
+**Product features:**
+
+> Barra de formatação: negrito, itálico, títulos, listas, links e código
+> Prévia no estilo do GitHub com sumário, tema claro e escuro
+> Localizar e substituir no editor, localizar na prévia
+> Exportar para PDF e HTML
+> Abre arquivos .md pelo Explorador e arrastando e soltando
+> Guia rápido de Markdown com exemplos ao vivo (F1)
+> Funciona offline, sem anúncios nem conta
+> Grátis e de código aberto (MIT), sem compras nem doações
+
+**Search terms:**
+
+> markdown; editor markdown; visualizador md; editor readme; prévia markdown; md para pdf; editor de texto
+
+**What's new in this version:**
+
+> Licenças: About > Licenses abre a licença do WinMD e as dos componentes de terceiros, que agora são instaladas com o aplicativo. Também nas últimas atualizações: a busca no editor rola até o resultado enquanto você digita, links para títulos com acentos funcionam e, se o WinMD parar por causa de um erro, ele guarda um breve relatório no seu computador (nada é enviado).
+
+### Italiano (it-IT)
+
+**Product name:** `WinMD`
+
+**Short description:**
+
+> Editor e visualizzatore Markdown veloce e leggero per Windows. Scrivi con una barra di formattazione, guarda un'anteprima in stile GitHub con tema chiaro o scuro, trova e sostituisci, esporta in PDF o HTML. Gratuito e open source: niente pubblicità, account o acquisti.
+
+**Description:**
+
+> WinMD è un editor e visualizzatore Markdown semplice e veloce per Windows. Apri un README, appunti o documentazione e guarda esattamente come appariranno, oppure scrivi un nuovo documento con la barra di formattazione e passa all'anteprima formattata con una sola scorciatoia.
+>
+> SCRIVERE E LEGGERE
+> • Editor con barra di formattazione: grassetto, corsivo, titoli, elenchi, link e codice
+> • Anteprima pulita in stile GitHub, con indice, in tema chiaro o scuro
+> • Passa dall'editor all'anteprima con Ctrl+E
+> • Annulla e ripeti trattano una serie di battute come un unico passo
+>
+> TROVA, SOSTITUISCI, ESPORTA
+> • Trova e sostituisci nell'editor
+> • Trova nell'anteprima formattata
+> • Esporta in PDF con lo stesso aspetto dell'anteprima, oppure in HTML
+> • Condividi come file Markdown o PDF tramite la finestra di condivisione di Windows
+>
+> APRE I TUOI FILE COME TI ASPETTI
+> • Doppio clic su un file .md in Esplora file per aprirlo in WinMD
+> • Trascina un file .md, .markdown o .txt sulla finestra
+> • Un collegamento sul desktop su cui rilasciare i file, creato con un clic da «About»
+>
+> COMODO DA TASTIERA
+> Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+P (PDF), Ctrl+B, Ctrl+I, Ctrl+E, Ctrl+F, Ctrl+H, F3 e Maiusc+F3. F1 apre un promemoria della sintassi Markdown con esempi dal vivo.
+>
+> PRIVATO
+> WinMD funziona senza internet. Nessun account, nessuna pubblicità, non viene raccolto né inviato nulla. I tuoi documenti restano dove li salvi.
+>
+> BUONO A SAPERSI
+> • Windows 10 (versione 2004) o successivo, Windows 11 (x64).
+> • L'app è in inglese.
+> • Le immagini con un indirizzo web nel documento vengono caricate dal loro server dall'anteprima, come in un browser.
+> • WinMD è gratuito e open source con licenza MIT: https://github.com/toevi/WinMD. Non esistono versione a pagamento, acquisti in-app né donazioni. Bug e idee: GitHub Issues (progetto amatoriale, senza supporto garantito).
+
+**Product features:**
+
+> Barra di formattazione: grassetto, corsivo, titoli, elenchi, link e codice
+> Anteprima in stile GitHub con indice, tema chiaro e scuro
+> Trova e sostituisci nell'editor, trova nell'anteprima
+> Esporta in PDF e HTML
+> Apre i file .md da Esplora file e con trascinamento
+> Promemoria Markdown con esempi dal vivo (F1)
+> Funziona offline, senza pubblicità né account
+> Gratuito e open source (MIT), senza acquisti né donazioni
+
+**Search terms:**
+
+> markdown; editor markdown; visualizzatore md; editor readme; anteprima markdown; da md a pdf; editor di testo
+
+**What's new in this version:**
+
+> Licenze: About > Licenses apre la licenza di WinMD e quelle dei componenti di terze parti, ora installate con l'app. Anche negli ultimi aggiornamenti: la ricerca nell'editor scorre fino al risultato mentre scrivi, i link ai titoli con lettere accentate funzionano e, se WinMD si ferma per un errore, salva un breve rapporto sul computer (non viene inviato nulla).
+
 **runFullTrust justification** (Submission options > Restricted capabilities, max 500 characters - the source link below was cut off):
 
 **Publishing:** first submission sent 2026-12-07 with "Don't publish until I select Publish now" (owner tests first). Live in the Store as of 2026-12-08: https://apps.microsoft.com/detail/9P8C7S5SD3VP

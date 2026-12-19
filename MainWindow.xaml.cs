@@ -524,6 +524,33 @@ public sealed partial class MainWindow : Window, IUiService
             _ = global::Windows.System.Launcher.LaunchUriAsync(new Uri("https://github.com/toevi/WinMD/issues/new"));
     }
 
+    /// <summary>
+    /// Opens WinMD's license and the third-party notices in the default text editor. Falls back to the copy on
+    /// GitHub if the files are missing (for example a developer build run from an odd folder).
+    /// </summary>
+    private static void OpenLicenses(string repo)
+    {
+        var dir = AppContext.BaseDirectory;
+        var opened = false;
+        foreach (var name in new[] { "THIRD-PARTY-NOTICES.txt", "LICENSE" })
+        {
+            var path = System.IO.Path.Combine(dir, name);
+            if (!System.IO.File.Exists(path))
+                continue;
+            try
+            {
+                // LICENSE has no extension, so open it with Notepad explicitly; the .txt goes to the default editor.
+                System.Diagnostics.Process.Start(name == "LICENSE"
+                    ? new System.Diagnostics.ProcessStartInfo("notepad.exe") { ArgumentList = { path }, UseShellExecute = false }
+                    : new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
+                opened = true;
+            }
+            catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+        }
+        if (!opened)
+            _ = global::Windows.System.Launcher.LaunchUriAsync(new Uri(repo + "/blob/master/THIRD-PARTY-NOTICES.txt"));
+    }
+
     private static void OpenCrashFolder()
     {
         try
@@ -650,12 +677,23 @@ public sealed partial class MainWindow : Window, IUiService
                      ("Source code", repo),
                      ("Report a bug", repo + "/issues"),
                      ("Privacy", repo + "/blob/master/PRIVACY.md"),
-                     ("Licenses", repo + "/blob/master/THIRD-PARTY-NOTICES.txt"),
                  })
         {
             links.Children.Add(new HyperlinkButton { Content = label, NavigateUri = new Uri(url), FontSize = 12, Padding = new Thickness(6, 2, 6, 2) });
         }
         panel.Children.Add(links);
+
+        // License texts installed with the app (LICENSE, THIRD-PARTY-NOTICES.txt): opened locally, so they work
+        // offline and always match the installed build.
+        var licensesLink = new HyperlinkButton
+        {
+            Content = "Licenses",
+            FontSize = 12,
+            Padding = new Thickness(6, 2, 6, 2),
+            HorizontalAlignment = HorizontalAlignment.Center,
+        };
+        licensesLink.Click += (_, _) => OpenLicenses(repo);
+        panel.Children.Add(licensesLink);
 
         // Local crash reports (nothing is sent); see CrashLog.
         var crashLink = new HyperlinkButton

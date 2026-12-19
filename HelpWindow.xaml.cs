@@ -190,6 +190,11 @@ public sealed partial class HelpWindow : Window
             "<b>⋮ → Share</b> sends the document to another app through the Windows share window, "
             + "as a Markdown file or as a PDF.");
 
+        Card(sb, "Licenses",
+            "WinMD is free and open source under the MIT license. It uses Markdig, CommunityToolkit.Mvvm, the "
+            + "Windows App SDK and .NET. <b>⋮ → About → Licenses</b> opens WinMD's license and the licenses of these "
+            + "components; the files are installed next to WinMD, so they open without the internet.");
+
         Card(sb, "Android and Linux",
             "WinMD for Android, called <b>AndroidMD</b>, is in closed testing on Google Play and needs more testers "
             + "before it can be published. To join, open <b>⋮ → About</b> and click <b>Become an Android tester</b>, "
