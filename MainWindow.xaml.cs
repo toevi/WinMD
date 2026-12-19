@@ -650,6 +650,7 @@ public sealed partial class MainWindow : Window, IUiService
                      ("Source code", repo),
                      ("Report a bug", repo + "/issues"),
                      ("Privacy", repo + "/blob/master/PRIVACY.md"),
+                     ("Licenses", repo + "/blob/master/THIRD-PARTY-NOTICES.txt"),
                  })
         {
             links.Children.Add(new HyperlinkButton { Content = label, NavigateUri = new Uri(url), FontSize = 12, Padding = new Thickness(6, 2, 6, 2) });
