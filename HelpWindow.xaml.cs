@@ -207,9 +207,11 @@ public sealed partial class HelpWindow : Window
             "When WinMD hits an error or closes unexpectedly, it saves a short report on this computer: the app version, "
             + "the Windows version and where in the code it stopped. It contains no text or names of your documents, "
             + "and nothing is sent anywhere.",
-            "On the next start WinMD tells you about it. <b>Open folder</b> shows the report; to help fix the problem, "
-            + "attach the newest file to a bug report with <b>Report on GitHub</b>. The folder is also under "
-            + "<b>⋮ → About → Crash reports folder</b>.");
+            "On the next start WinMD tells you about it. To help fix the problem, send the report: <b>Send by email</b> "
+            + "opens a message to toevi@tmfgroup.dev in your email app (no account needed), <b>Report on GitHub</b> "
+            + "opens a bug report form. Both are filled in with the report and nothing goes out until you send it; "
+            + "the report is also in the clipboard, so if no message opens, paste it into any email with Ctrl+V. "
+            + "The reports folder is under <b>⋮ → About → Crash reports folder</b>.");
 
         return sb.ToString();
     }

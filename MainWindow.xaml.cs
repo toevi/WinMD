@@ -498,30 +498,67 @@ public sealed partial class MainWindow : Window, IUiService
         if (Root.XamlRoot is null)
             return;
 
+        var newest = reports[0];
+        var body = new StackPanel { Spacing = 8, MaxWidth = 400 };
+        body.Children.Add(new TextBlock
+        {
+            TextWrapping = TextWrapping.Wrap,
+            Text = "Last time WinMD hit an error or did not start properly. A short report was saved on this computer: "
+                 + "the app version, the Windows version and where in the code it stopped. It contains no text "
+                 + "or names of your documents, and nothing has been sent.\n\n"
+                 + "To help fix it, send the report: by email (no account needed) or as a bug report on GitHub. "
+                 + "You see the message before it goes, and the report is also copied to the clipboard.",
+        });
+        var folderLink = new HyperlinkButton { Content = "Open the reports folder", Padding = new Thickness(0) };
+        folderLink.Click += (_, _) => OpenCrashFolder();
+        body.Children.Add(folderLink);
+
         var dialog = new ContentDialog
         {
             Title = "WinMD ran into a problem",
-            Content = new TextBlock
-            {
-                TextWrapping = TextWrapping.Wrap,
-                MaxWidth = 380,
-                Text = "Last time WinMD hit an error or did not start properly. A short report was saved on this computer: "
-                     + "the app version, the Windows version and where in the code it stopped. It contains no text "
-                     + "or names of your documents, and nothing has been sent.\n\n"
-                     + "To help fix it, open the folder and attach the newest file to a bug report on GitHub.",
-            },
-            PrimaryButtonText = "Open folder",
+            Content = body,
+            PrimaryButtonText = "Send by email",
             SecondaryButtonText = "Report on GitHub",
             CloseButtonText = "Close",
-            DefaultButton = ContentDialogButton.Close,
+            DefaultButton = ContentDialogButton.Primary,
             XamlRoot = Root.XamlRoot,
             RequestedTheme = _vm.IsDarkTheme ? ElementTheme.Dark : ElementTheme.Light,
         };
         var result = await dialog.ShowAsync();
+        if (result == ContentDialogResult.None)
+            return;
+
+        string report;
+        try { report = await System.IO.File.ReadAllTextAsync(newest); }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException) { OpenCrashFolder(); return; }
+
+        // The full text goes to the clipboard: a mail client or the browser may cut a long link short.
+        var package = new DataPackage();
+        package.SetText(report);
+        Clipboard.SetContent(package);
+
+        var subject = "WinMD crash report " + WinMD.Services.CrashLog.AppVersion;
         if (result == ContentDialogResult.Primary)
-            OpenCrashFolder();
-        else if (result == ContentDialogResult.Secondary)
-            _ = global::Windows.System.Launcher.LaunchUriAsync(new Uri("https://github.com/toevi/WinMD/issues/new"));
+        {
+            // mailto links over ~2000 characters are dropped by some mail clients; the clipboard has the rest.
+            var text = Shorten(report, 1400, "\n[...] The full report is in the clipboard and in the reports folder.");
+            var mail = "mailto:" + CrashReportEmail + "?subject=" + Uri.EscapeDataString(subject)
+                     + "&body=" + Uri.EscapeDataString(text);
+            await global::Windows.System.Launcher.LaunchUriAsync(new Uri(mail));
+            // The launch reports success even when the mail app opens without a draft (not set up, asks for an
+            // update), so say how to send it by hand.
+            await AlertAsync("Send the report",
+                "Your email app should open a new message to " + CrashReportEmail + " with the report. "
+                + "If it did not, write to that address from any email and paste the report with Ctrl+V: "
+                + "it is in the clipboard. Thank you!");
+        }
+        else
+        {
+            var text = "**What were you doing when it happened?** (optional)\n\n\n**Report** (" + System.IO.Path.GetFileName(newest)
+                     + "):\n```\n" + Shorten(report, 5000, "\n[...] cut; the full file is in the reports folder.") + "\n```\n";
+            _ = global::Windows.System.Launcher.LaunchUriAsync(new Uri("https://github.com/toevi/WinMD/issues/new?title="
+                + Uri.EscapeDataString(subject) + "&body=" + Uri.EscapeDataString(text)));
+        }
     }
 
     /// <summary>
@@ -550,6 +587,12 @@ public sealed partial class MainWindow : Window, IUiService
         if (!opened)
             _ = global::Windows.System.Launcher.LaunchUriAsync(new Uri(repo + "/blob/master/THIRD-PARTY-NOTICES.txt"));
     }
+
+    /// <summary>Public address for crash reports sent by the user (also on tmfgroup.dev).</summary>
+    private const string CrashReportEmail = "toevi@tmfgroup.dev";
+
+    private static string Shorten(string text, int max, string note)
+        => text.Length <= max ? text : text[..max] + note;
 
     private static void OpenCrashFolder()
     {

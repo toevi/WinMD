@@ -78,7 +78,7 @@ WinUI 3 app (Windows App SDK 1.8), unpackaged `.exe`, MVVM pattern.
 | `Platforms/Windows/WindowsPdfExporter.cs` | PDF export via WebView2 |
 | `Models/MarkdownDocument.cs` | Document data carrier |
 | `Platforms/Windows/FileAssociation.cs` | `.md` file association registered in HKCU |
-| `Services/CrashLog.cs` | Local crash reports and the startup-stage marker (nothing is sent) |
+| `Services/CrashLog.cs` | Local crash reports and the startup-stage marker (sent only by the user, by email or GitHub) |
 | `Platforms/Windows/CrashGuard.cs` | Logs exceptions in UI-thread callbacks before WinUI ends the process |
 
 ## Tech stack
@@ -149,6 +149,16 @@ Both were found while building LinMD, the Linux edition (issues #2 and #3).
 **Rejected.**
 - Sending reports automatically (App Center, a custom endpoint). It goes against the privacy policy ("no telemetry"), and the owner decided nothing is sent without the user.
 - Marking UI exceptions as handled and letting the app continue: the editor state after an unknown error is not trustworthy and could save a damaged document.
+
+**Follow-up, 2026-12-21: sending a report is one click.** Partner Center to about 20.12 showed 24 crashes on 9 devices, yet no report reached GitHub. The old dialog had *Open folder* and an empty *Report on GitHub* form, so the user needed a GitHub account and had to find and attach the file. Most Store users have no GitHub account.
+- The dialog now has **Send by email** (default) and **Report on GitHub**; *Open the reports folder* is a link in the text.
+- *Send by email* opens a `mailto:` to `toevi@tmfgroup.dev`, the address already public on tmfgroup.dev, with the report in the body, cut to 1400 characters because some mail clients drop longer links. Then a short note gives the address and says the report is in the clipboard. `LaunchUriAsync` reports success even when the mail app opens without a draft: the new Outlook on the owner's PC showed only "Update to keep using Outlook".
+- *Report on GitHub* opens `issues/new` with the title and the report in a code block, up to 5000 characters.
+- Both copy the full report to the clipboard. Nothing is sent by WinMD itself, so the "no telemetry" rule stands; PRIVACY.md says where an emailed report goes.
+- The report header now reads "saved on this computer; sent only if you choose to".
+- **Checked** on Windows 11 26300, Debug x64, with `WINMD_TEST_CRASH=timer` and UI Automation clicks: the dialog, the note after *Send by email*, and the GitHub form filled in with the title and the report.
+- **Not checked:** the email draft itself (the owner's mail app needs an update) and the Store (MSIX) build.
+- **Rejected:** a voluntary anonymous upload to our own server. It needs a server and a change to the "no telemetry" policy, and email works without both.
 
 ### Line breaks: lone CR on save, false "unsaved changes" (2026-12-07)
 

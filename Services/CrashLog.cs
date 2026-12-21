@@ -154,7 +154,7 @@ public static class CrashLog
                 Directory.CreateDirectory(Dir);
                 var name = $"{kind}-{DateTime.Now:yyyyMMdd-HHmmss}.txt";
                 var text = new StringBuilder()
-                    .AppendLine("WinMD crash report (stays on this computer, nothing is sent)")
+                    .AppendLine("WinMD crash report (saved on this computer; sent only if you choose to)")
                     .Append("time: ").AppendLine(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"))
                     .Append(Environment_())
                     .AppendLine()

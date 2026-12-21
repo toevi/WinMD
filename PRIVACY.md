@@ -1,6 +1,6 @@
 # WinMD — Privacy Policy
 
-Last updated: 14 December 2026
+Last updated: 21 December 2026
 
 This policy covers WinMD for Windows in every form it is distributed: the Microsoft Store app, the
 installer from GitHub Releases and the winget package.
@@ -19,9 +19,13 @@ no analytics and no telemetry.
 - **Crash reports.** If WinMD closes because of an error, it writes a short text report to a
   `logs` folder in the same application data folder: the app version, the Windows version and
   where in WinMD's code the error happened. Paths are removed from error messages, and the report
-  contains no text or names of your documents. The report is never sent: on the next start WinMD
-  tells you it exists, and you decide whether to attach it to a bug report yourself. At most the
-  10 newest reports are kept, and uninstalling the app removes them.
+  contains no text or names of your documents. WinMD never sends it by itself: on the next start it
+  tells you the report exists, and you decide whether to send it. **Send by email** opens a new
+  message to toevi@tmfgroup.dev in your own email app, and **Report on GitHub** opens a bug report
+  form on GitHub; both are filled in with the report, you see it before sending, and nothing goes
+  out until you send it. The report is also copied to the clipboard so you can paste it by hand.
+  An emailed report is used only to fix WinMD and is not shared. At most the 10 newest reports
+  are kept, and uninstalling the app removes them.
 
 ## When WinMD uses the internet
 
