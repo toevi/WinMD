@@ -61,7 +61,14 @@ public partial class App : Application
     private static async System.Threading.Tasks.Task ShowCrashNoticeAsync(MainWindow window)
     {
         if (WinMD.Services.CrashLog.ReportsSince(_crashReportsSince).Count == 0)
+        {
+            // No crash to report: this start may ask for a Store rating instead (never both at once).
+            // WINMD_TEST_RATE=1 shows it at once in any build (developer test; nothing is counted).
+            if (Environment.GetEnvironmentVariable("WINMD_TEST_RATE") == "1"
+                || (IsPackaged && WinMD.Services.RatePrompt.CountLaunchAndShouldAsk()))
+                await window.AskForRatingAsync();
             return;
+        }
         SaveCrashNoticeTime();
         await window.OfferCrashReportAsync(_crashReportsSince);
     }

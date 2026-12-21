@@ -160,6 +160,10 @@ Both were found while building LinMD, the Linux edition (issues #2 and #3).
 - **Not checked:** the email draft itself (the owner's mail app needs an update) and the Store (MSIX) build.
 - **Rejected:** a voluntary anonymous upload to our own server. It needs a server and a change to the "no telemetry" policy, and email works without both.
 
+**Rating request, 2026-12-21 (Store build only).** About 700 Store installs and no rating: the Store never asks by itself. `Services/RatePrompt.cs` asks once, 3 seconds after a start, from the 5th start and at least 3 days after the first. *Rate WinMD* opens `ms-windows-store://review/?ProductId=9P8C7S5SD3VP`, *Later* asks again after 10 more starts (at most 2 asks), *No thanks* never asks again. It never shows on a start that shows the crash dialog. State is in `rating.json` next to `settings.json`; nothing is sent. The GitHub/winget build does not ask, because the Store accepts reviews only from people who got the app there. `WINMD_TEST_RATE=1` shows it at once for a test.
+- **Checked** on Windows 11 26300, Debug x64 with `WINMD_TEST_RATE=1`: the dialog, and *Rate WinMD* opening the Store's review form for WinMD.
+- **Not checked:** the launch and day counting in the Store build (it needs 5 starts over 3 days).
+
 ### Line breaks: lone CR on save, false "unsaved changes" (2026-12-07)
 
 **Symptom.** Typing in the find box marked an untouched document as changed (`●` in the title, *Unsaved changes*). Worse, after any edit the saved file had lone `\r` line breaks, which GitHub, git and most editors outside Windows show as one long line.

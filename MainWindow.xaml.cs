@@ -588,6 +588,44 @@ public sealed partial class MainWindow : Window, IUiService
             _ = global::Windows.System.Launcher.LaunchUriAsync(new Uri(repo + "/blob/master/THIRD-PARTY-NOTICES.txt"));
     }
 
+    /// <summary>
+    /// Store build only, chosen by <see cref="WinMD.Services.RatePrompt"/>: asks once for a rating, a few seconds
+    /// after start so it does not get in the way of opening a file.
+    /// </summary>
+    public async Task AskForRatingAsync()
+    {
+        await Task.Delay(TimeSpan.FromSeconds(3));
+        if (Root.XamlRoot is null)
+            return;
+        var dialog = new ContentDialog
+        {
+            Title = "Do you like WinMD?",
+            Content = new TextBlock
+            {
+                TextWrapping = TextWrapping.Wrap,
+                MaxWidth = 380,
+                Text = "WinMD is free and made by one person. A rating in the Microsoft Store helps other people find it "
+                     + "and takes a few seconds. If something does not work well, write to " + CrashReportEmail
+                     + ": that is the quickest way to get it fixed.",
+            },
+            PrimaryButtonText = "Rate WinMD",
+            SecondaryButtonText = "Later",
+            CloseButtonText = "No thanks",
+            DefaultButton = ContentDialogButton.Primary,
+            XamlRoot = Root.XamlRoot,
+            RequestedTheme = _vm.IsDarkTheme ? ElementTheme.Dark : ElementTheme.Light,
+        };
+        ContentDialogResult result;
+        try { result = await dialog.ShowAsync(); }
+        catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException)
+        {
+            return; // another dialog is already open: ask on a later start
+        }
+        WinMD.Services.RatePrompt.Answered(finished: result != ContentDialogResult.Secondary);
+        if (result == ContentDialogResult.Primary)
+            _ = global::Windows.System.Launcher.LaunchUriAsync(new Uri("ms-windows-store://review/?ProductId=9P8C7S5SD3VP"));
+    }
+
     /// <summary>Public address for crash reports sent by the user (also on tmfgroup.dev).</summary>
     private const string CrashReportEmail = "toevi@tmfgroup.dev";
 
