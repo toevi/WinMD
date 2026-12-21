@@ -89,13 +89,13 @@ Files: `Store\screenshots\` (`tools\make_screenshots.ps1`).
 3. `3-dark.png`: `Dark theme`
 4. `4-find.png`: `Find and replace`
 
-## Store listing: What's new in 1.2.3 (up to 1500 characters, every language)
+## Store listing: What's new in 1.2.4 (up to 1500 characters, every language)
 
 Paste into each language's **What's new in this version**.
 
 **English (United States):**
 
-> Licenses: About > Licenses opens WinMD's license and the third-party licenses, which are now installed with the app. Also in recent updates: find in the editor scrolls to the match while you type, links to headings with accented letters work, and if WinMD stops because of an error it keeps a short report on your computer (nothing is sent).
+> Easier crash reports: if WinMD stops because of an error, the next start offers Send by email (no account needed) or Report on GitHub, both filled in with a short report. Nothing is sent until you send it yourself. Also new: About > Licenses opens WinMD's license and the third-party licenses, installed with the app; links to headings with accented letters scroll smoothly in the preview.
 
 ## Additional Store listing languages (from 1.2.3, owner's decision 2026-12-10)
 
@@ -159,7 +159,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Licencje: About > Licenses otwiera licencję WinMD i licencje użytych bibliotek, które są teraz instalowane razem z aplikacją. W ostatnich aktualizacjach także: szukanie w edytorze przewija do trafienia podczas pisania, działają linki do nagłówków z polskimi literami, a gdy WinMD zatrzyma się z powodu błędu, zapisuje krótki raport na komputerze (nic nie jest wysyłane).
+> Łatwiejsze zgłaszanie awarii: jeśli WinMD zatrzyma się z powodu błędu, przy następnym uruchomieniu zaproponuje Send by email (bez zakładania konta) albo Report on GitHub, oba z gotowym krótkim raportem. Nic nie jest wysyłane, dopóki sam tego nie wyślesz. Nowe są też: About > Licenses otwiera licencję WinMD i licencje użytych bibliotek, instalowane razem z aplikacją; linki do nagłówków z polskimi literami płynnie przewijają podgląd.
 
 ### Español (es-ES)
 
@@ -219,7 +219,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Licencias: About > Licenses abre la licencia de WinMD y las de los componentes de terceros, que ahora se instalan con la aplicación. Además, en las últimas versiones: la búsqueda en el editor se desplaza al resultado mientras escribes, funcionan los enlaces a encabezados con acentos y, si WinMD se detiene por un error, guarda un breve informe en tu equipo (no se envía nada).
+> Informes de errores más fáciles: si WinMD se detiene por un error, al volver a abrirlo ofrece Send by email (sin crear ninguna cuenta) o Report on GitHub, ambos con un breve informe ya incluido. No se envía nada hasta que tú lo envíes. Además: About > Licenses abre la licencia de WinMD y las de terceros, instaladas con la aplicación; los enlaces a encabezados con acentos se desplazan suavemente en la vista previa.
 
 ### Deutsch (de-DE)
 
@@ -279,7 +279,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Lizenzen: About > Licenses öffnet die Lizenz von WinMD und die Lizenzen der Drittkomponenten, die jetzt mit der App installiert werden. Außerdem in den letzten Updates: Die Suche im Editor scrollt beim Tippen zum Treffer, Links zu Überschriften mit Umlauten funktionieren, und wenn WinMD wegen eines Fehlers stoppt, speichert es einen kurzen Bericht auf dem Computer (nichts wird gesendet).
+> Einfachere Fehlerberichte: Stoppt WinMD wegen eines Fehlers, bietet es beim nächsten Start Send by email (ohne Konto) oder Report on GitHub an, beide mit einem kurzen Bericht ausgefüllt. Es wird nichts gesendet, bis Sie es selbst senden. Außerdem neu: About > Licenses öffnet die Lizenz von WinMD und die Drittanbieter-Lizenzen, die mit der App installiert werden; Links zu Überschriften mit Umlauten scrollen in der Vorschau weich.
 
 ### Français (fr-FR)
 
@@ -339,7 +339,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Licences : About > Licenses ouvre la licence de WinMD et celles des composants tiers, désormais installées avec l'application. Aussi dans les dernières mises à jour : la recherche dans l'éditeur fait défiler jusqu'au résultat pendant la frappe, les liens vers des titres avec accents fonctionnent et, si WinMD s'arrête à cause d'une erreur, il garde un court rapport sur votre ordinateur (rien n'est envoyé).
+> Signalement des plantages simplifié : si WinMD s'arrête à cause d'une erreur, au prochain démarrage il propose Send by email (sans compte) ou Report on GitHub, tous deux remplis avec un court rapport. Rien n'est envoyé tant que vous ne l'envoyez pas vous-même. Aussi : About > Licenses ouvre la licence de WinMD et celles des composants tiers, installées avec l'application ; les liens vers des titres avec accents défilent en douceur dans l'aperçu.
 
 ### Português (Brasil) (pt-BR)
 
@@ -399,7 +399,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Licenças: About > Licenses abre a licença do WinMD e as dos componentes de terceiros, que agora são instaladas com o aplicativo. Também nas últimas atualizações: a busca no editor rola até o resultado enquanto você digita, links para títulos com acentos funcionam e, se o WinMD parar por causa de um erro, ele guarda um breve relatório no seu computador (nada é enviado).
+> Relatórios de falhas mais fáceis: se o WinMD parar por causa de um erro, na próxima abertura ele oferece Send by email (sem precisar de conta) ou Report on GitHub, ambos já preenchidos com um breve relatório. Nada é enviado até você mesmo enviar. Também: About > Licenses abre a licença do WinMD e as de terceiros, instaladas com o aplicativo; links para títulos com acentos rolam suavemente na visualização.
 
 ### Italiano (it-IT)
 
@@ -459,7 +459,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Licenze: About > Licenses apre la licenza di WinMD e quelle dei componenti di terze parti, ora installate con l'app. Anche negli ultimi aggiornamenti: la ricerca nell'editor scorre fino al risultato mentre scrivi, i link ai titoli con lettere accentate funzionano e, se WinMD si ferma per un errore, salva un breve rapporto sul computer (non viene inviato nulla).
+> Segnalazione dei crash più semplice: se WinMD si ferma per un errore, all'avvio successivo propone Send by email (senza account) o Report on GitHub, entrambi già compilati con un breve rapporto. Non viene inviato nulla finché non lo invii tu. Inoltre: About > Licenses apre la licenza di WinMD e quelle di terze parti, installate con l'app; i link ai titoli con lettere accentate scorrono in modo fluido nell'anteprima.
 
 **runFullTrust justification** (Submission options > Restricted capabilities, max 500 characters - the source link below was cut off):
 
