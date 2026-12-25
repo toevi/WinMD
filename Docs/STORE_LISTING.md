@@ -89,13 +89,13 @@ Files: `Store\screenshots\` (`tools\make_screenshots.ps1`).
 3. `3-dark.png`: `Dark theme`
 4. `4-find.png`: `Find and replace`
 
-## Store listing: What's new in 1.2.4 (up to 1500 characters, every language)
+## Store listing: What's new in 1.2.5 (up to 1500 characters, every language)
 
 Paste into each language's **What's new in this version**.
 
 **English (United States):**
 
-> Easier crash reports: if WinMD stops because of an error, the next start offers Send by email (no account needed) or Report on GitHub, both filled in with a short report. Nothing is sent until you send it yourself. Also new: About > Licenses opens WinMD's license and the third-party licenses, installed with the app; links to headings with accented letters scroll smoothly in the preview.
+> Replace fixed: after Replace all, or Replace on the last match, the editor now shows the new text at once; before, typing another letter could undo the replacement. Replace all also works when matches overlap, such as -- in ---. From the previous update: if WinMD stops because of an error, the next start offers to send a short report by email or on GitHub; nothing is sent until you send it yourself.
 
 ## Additional Store listing languages (from 1.2.3, owner's decision 2026-12-10)
 
@@ -159,7 +159,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Łatwiejsze zgłaszanie awarii: jeśli WinMD zatrzyma się z powodu błędu, przy następnym uruchomieniu zaproponuje Send by email (bez zakładania konta) albo Report on GitHub, oba z gotowym krótkim raportem. Nic nie jest wysyłane, dopóki sam tego nie wyślesz. Nowe są też: About > Licenses otwiera licencję WinMD i licencje użytych bibliotek, instalowane razem z aplikacją; linki do nagłówków z polskimi literami płynnie przewijają podgląd.
+> Poprawiona zamiana tekstu: po Replace all albo po Replace na ostatnim trafieniu edytor od razu pokazuje nowy tekst; wcześniej dopisanie kolejnej litery mogło cofnąć zamianę. Replace all działa też, gdy trafienia na siebie nachodzą, np. -- w ---. Z poprzedniej aktualizacji: jeśli WinMD zatrzyma się z powodu błędu, przy następnym uruchomieniu zaproponuje wysłanie krótkiego raportu e-mailem albo przez GitHub; nic nie jest wysyłane, dopóki sam tego nie wyślesz.
 
 ### Español (es-ES)
 
@@ -219,7 +219,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Informes de errores más fáciles: si WinMD se detiene por un error, al volver a abrirlo ofrece Send by email (sin crear ninguna cuenta) o Report on GitHub, ambos con un breve informe ya incluido. No se envía nada hasta que tú lo envíes. Además: About > Licenses abre la licencia de WinMD y las de terceros, instaladas con la aplicación; los enlaces a encabezados con acentos se desplazan suavemente en la vista previa.
+> Reemplazo corregido: después de Replace all, o de Replace en el último resultado, el editor muestra enseguida el texto nuevo; antes, escribir otra letra podía deshacer el reemplazo. Replace all también funciona cuando los resultados se solapan, como -- en ---. De la actualización anterior: si WinMD se detiene por un error, al volver a abrirlo ofrece enviar un breve informe por correo o en GitHub; no se envía nada hasta que tú lo envíes.
 
 ### Deutsch (de-DE)
 
@@ -279,7 +279,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Einfachere Fehlerberichte: Stoppt WinMD wegen eines Fehlers, bietet es beim nächsten Start Send by email (ohne Konto) oder Report on GitHub an, beide mit einem kurzen Bericht ausgefüllt. Es wird nichts gesendet, bis Sie es selbst senden. Außerdem neu: About > Licenses öffnet die Lizenz von WinMD und die Drittanbieter-Lizenzen, die mit der App installiert werden; Links zu Überschriften mit Umlauten scrollen in der Vorschau weich.
+> Ersetzen korrigiert: Nach Replace all oder nach Replace beim letzten Treffer zeigt der Editor sofort den neuen Text; vorher konnte der nächste getippte Buchstabe die Ersetzung rückgängig machen. Replace all funktioniert auch bei überlappenden Treffern, etwa -- in ---. Aus dem vorigen Update: Stoppt WinMD wegen eines Fehlers, bietet es beim nächsten Start an, einen kurzen Bericht per E-Mail oder über GitHub zu senden; es wird nichts gesendet, bis Sie es selbst senden.
 
 ### Français (fr-FR)
 
@@ -339,7 +339,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Signalement des plantages simplifié : si WinMD s'arrête à cause d'une erreur, au prochain démarrage il propose Send by email (sans compte) ou Report on GitHub, tous deux remplis avec un court rapport. Rien n'est envoyé tant que vous ne l'envoyez pas vous-même. Aussi : About > Licenses ouvre la licence de WinMD et celles des composants tiers, installées avec l'application ; les liens vers des titres avec accents défilent en douceur dans l'aperçu.
+> Remplacement corrigé : après Replace all, ou Replace sur le dernier résultat, l'éditeur affiche aussitôt le nouveau texte ; auparavant, taper une lettre de plus pouvait annuler le remplacement. Replace all fonctionne aussi quand les résultats se chevauchent, comme -- dans ---. De la mise à jour précédente : si WinMD s'arrête à cause d'une erreur, au prochain démarrage il propose d'envoyer un court rapport par e-mail ou sur GitHub ; rien n'est envoyé tant que vous ne l'envoyez pas vous-même.
 
 ### Português (Brasil) (pt-BR)
 
@@ -399,7 +399,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Relatórios de falhas mais fáceis: se o WinMD parar por causa de um erro, na próxima abertura ele oferece Send by email (sem precisar de conta) ou Report on GitHub, ambos já preenchidos com um breve relatório. Nada é enviado até você mesmo enviar. Também: About > Licenses abre a licença do WinMD e as de terceiros, instaladas com o aplicativo; links para títulos com acentos rolam suavemente na visualização.
+> Substituição corrigida: depois de Replace all, ou de Replace no último resultado, o editor mostra o novo texto imediatamente; antes, digitar mais uma letra podia desfazer a substituição. Replace all também funciona quando os resultados se sobrepõem, como -- em ---. Da atualização anterior: se o WinMD parar por causa de um erro, na próxima abertura ele oferece enviar um breve relatório por e-mail ou pelo GitHub; nada é enviado até você mesmo enviar.
 
 ### Italiano (it-IT)
 
@@ -459,7 +459,7 @@ Partner Center > the submission > Store listings > **Add/remove languages**: add
 
 **What's new in this version:**
 
-> Segnalazione dei crash più semplice: se WinMD si ferma per un errore, all'avvio successivo propone Send by email (senza account) o Report on GitHub, entrambi già compilati con un breve rapporto. Non viene inviato nulla finché non lo invii tu. Inoltre: About > Licenses apre la licenza di WinMD e quelle di terze parti, installate con l'app; i link ai titoli con lettere accentate scorrono in modo fluido nell'anteprima.
+> Sostituzione corretta: dopo Replace all, o Replace sull'ultimo risultato, l'editor mostra subito il nuovo testo; prima, digitare un'altra lettera poteva annullare la sostituzione. Replace all funziona anche quando i risultati si sovrappongono, come -- in ---. Dall'aggiornamento precedente: se WinMD si ferma per un errore, all'avvio successivo propone di inviare un breve rapporto via e-mail o su GitHub; non viene inviato nulla finché non lo invii tu.
 
 **runFullTrust justification** (Submission options > Restricted capabilities, max 500 characters - the source link below was cut off):
 
