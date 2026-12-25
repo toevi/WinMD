@@ -95,6 +95,18 @@ It uses Markdig (BSD-2-Clause), CommunityToolkit.Mvvm (MIT), the Windows App SDK
 
 ## Fix history
 
+### Replace: the editor kept the old text; "Replace all" failed on overlapping matches (2026-12-25)
+
+The first was found while testing LinMD 1.1.1, the second while comparing the two code bases.
+
+**The editor kept the old text.** After "Replace all", or "Replace" on the last match, the editor still showed the text from before the replacement. Saving at once wrote the replaced text, but typing one more letter first silently undid the replacement. The view copied text from the ViewModel only when a selection was requested, and no selection is requested when no match is left.
+
+- **Fix.** `MainWindow` now also reacts to a change of `EditorText` (`ShowViewModelText`).
+
+**Overlapping matches.** Replacing all `--` in a text with `---` threw an exception and replaced nothing: the search lists overlapping matches, and the second one starts before the end of the first.
+
+- **Fix.** "Replace all" goes from left to right and skips a match that starts inside the previous one (`---` with `--` → `+` gives `+-`). The number in the message counts the replacements made. The find bar still counts overlapping matches.
+
 ### Find in the editor did not scroll during live search; anchor links with accented letters (2026-12-17)
 
 Both were found while building LinMD, the Linux edition (issues #2 and #3).

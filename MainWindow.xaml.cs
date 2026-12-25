@@ -114,6 +114,24 @@ public sealed partial class MainWindow : Window, IUiService
             Title = _vm.Title;
         else if (e.PropertyName == nameof(EditorViewModel.IsPreviewMode) && !_vm.IsPreviewMode)
             ClosePreviewFind();
+        else if (e.PropertyName == nameof(EditorViewModel.EditorText))
+            ShowViewModelText();
+    }
+
+    /// <summary>
+    /// Shows text changed by the ViewModel itself. OnSelectionRequested does this too, but nobody asks for a
+    /// selection when a replacement leaves no match: the editor kept the old text and the next typed letter
+    /// wrote it back over the replacement. While typing, both texts are already equal and nothing happens.
+    /// </summary>
+    private void ShowViewModelText()
+    {
+        if (EditorViewModel.ToLf(MarkdownEditor.Text) == _vm.EditorText)
+            return;
+        _suppressSelectionSync = true;
+        int caret = MarkdownEditor.SelectionStart;
+        MarkdownEditor.Text = _vm.EditorText;
+        MarkdownEditor.Select(Math.Min(caret, MarkdownEditor.Text.Length), 0);
+        _suppressSelectionSync = false;
     }
 
     // ───────────────────────── Edytor: tekst i zaznaczenie ─────────────────────────

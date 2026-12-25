@@ -438,13 +438,17 @@ public partial class EditorViewModel : ObservableObject
 
         var text = EditorText ?? string.Empty;
         int len = FindText.Length;
-        int count = _matches.Count;
+        int count = 0;
 
         // Rebuild the text from the precomputed (ascending) match indices.
         var sb = new System.Text.StringBuilder(text.Length);
         int cursor = 0;
         foreach (int start in _matches)
         {
+            // Matches may overlap ("--" occurs twice in "---"); skip one that starts inside the previous one.
+            if (start < cursor)
+                continue;
+            count++;
             sb.Append(text, cursor, start - cursor);
             sb.Append(ReplaceText);
             cursor = start + len;
