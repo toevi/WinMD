@@ -101,6 +101,8 @@ Paste into each language's **What's new in this version**.
 
 Partner Center > the submission > Store listings > **Add/remove languages**: add Polish (pl-PL), Spanish (es-ES), German (de-DE), French (fr-FR), Portuguese (Brazil) (pt-BR) and Italian (it-IT). No Russian (owner). The package is English-only, so each language uses the same screenshots (`Store\screenshots\`, the English captions can stay) and the copyright `© 2026 Tomasz Masłowski`. Each text says the app itself is in English. Lengths checked: short description ≤ 270, features ≤ 200, 7 search terms ≤ 40 characters and ≤ 21 words.
 
+**Found 2026-12-25:** the 1.2.3 and 1.2.4 submissions went out with English only; these six languages were first added in the 1.2.5 submission (submission 9). In each language also set **Developed by** `toevi` as in English. Partner Center keeps a keyword only after focus leaves the Keywords box (Tab or a click elsewhere) before **Save**; saved straight from the box, the keywords are dropped without a warning. Check after saving by opening the language again.
+
 ### Polski (pl-PL)
 
 **Product name:** `WinMD`
